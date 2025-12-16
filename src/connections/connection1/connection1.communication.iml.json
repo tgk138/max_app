@@ -1,0 +1,12 @@
+{
+  "info": {
+    "url": "/me",
+    "method": "GET",
+    "headers": {
+      "Authorization": "{{connection.apikey}}"
+    }
+  },
+  "response": {
+    "uid": "{{body.user_id}}"
+  }
+}

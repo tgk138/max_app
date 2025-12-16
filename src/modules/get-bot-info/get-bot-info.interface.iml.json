@@ -1,0 +1,5 @@
+[
+  { "name": "id", "type": "uinteger", "label": "Bot ID" },
+  { "name": "username", "type": "text", "label": "Username" },
+  { "name": "name", "type": "text", "label": "Display name" }
+]

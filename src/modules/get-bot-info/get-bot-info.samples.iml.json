@@ -1,0 +1,9 @@
+{
+  "success": {
+    "response": {
+      "id": 1,
+      "username": "my_bot",
+      "name": "My Bot"
+    }
+  }
+}

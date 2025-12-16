@@ -1,0 +1,127 @@
+{
+    "fileVersion": 1,
+    "generalCodeFiles": {
+        "base": "general/base.iml.json",
+        "common": "general/common.json",
+        "readme": "README.md",
+        "groups": "modules/groups.json"
+    },
+    "components": {
+        "connection": {
+            "connection1": {
+                "label": "MAX Bot API",
+                "connectionType": "basic",
+                "codeFiles": {
+                    "communication": "connections/connection1/connection1.communication.iml.json",
+                    "params": "connections/connection1/connection1.params.iml.json",
+                    "common": "connections/connection1/connection1.common.json"
+                }
+            }
+        },
+        "module": {
+            "getBotInfo": {
+                "label": "getBotInfo",
+                "description": "getBotInfo",
+                "moduleType": "search",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/get-bot-info/get-bot-info.communication.iml.json",
+                    "staticParams": "modules/get-bot-info/get-bot-info.static-params.iml.json",
+                    "mappableParams": "modules/get-bot-info/get-bot-info.mappable-params.iml.json",
+                    "interface": "modules/get-bot-info/get-bot-info.interface.iml.json",
+                    "samples": "modules/get-bot-info/get-bot-info.samples.iml.json",
+                    "scope": "modules/get-bot-info/get-bot-info.scope.iml.json"
+                }
+            },
+            "sendmessage": {
+                "label": "Send Message",
+                "description": "Send Message",
+                "moduleType": "action",
+                "actionCrud": "create",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/sendmessage/sendmessage.communication.iml.json",
+                    "staticParams": "modules/sendmessage/sendmessage.static-params.iml.json",
+                    "mappableParams": "modules/sendmessage/sendmessage.mappable-params.iml.json",
+                    "interface": "modules/sendmessage/sendmessage.interface.iml.json",
+                    "samples": "modules/sendmessage/sendmessage.samples.iml.json",
+                    "scope": "modules/sendmessage/sendmessage.scope.iml.json"
+                }
+            },
+            "watchUpdates": {
+                "label": "Watch Updates",
+                "description": "Triggers when a new update is received from MAX Bot via webhook.",
+                "moduleType": "instant_trigger",
+                "connection": null,
+                "altConnection": null,
+                "webhook": "webhook1",
+                "codeFiles": {
+                    "communication": "modules/watch-updates/watch-updates.communication.iml.json",
+                    "staticParams": "modules/watch-updates/watch-updates.static-params.iml.json",
+                    "mappableParams": "modules/watch-updates/watch-updates.mappable-params.iml.json",
+                    "interface": "modules/watch-updates/watch-updates.interface.iml.json",
+                    "samples": "modules/watch-updates/watch-updates.samples.iml.json"
+                }
+            }
+        },
+        "function": {},
+        "rpc": {},
+        "webhook": {
+            "webhook1": {
+                "label": "MAX Webhook",
+                "webhookType": "web",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "webhooks/webhook1/webhook1.communication.iml.json",
+                    "params": "webhooks/webhook1/webhook1.params.iml.json",
+                    "attach": "webhooks/webhook1/webhook1.attach.iml.json",
+                    "detach": "webhooks/webhook1/webhook1.detach.iml.json",
+                    "update": "webhooks/webhook1/webhook1.update.iml.json",
+                    "requiredScope": "webhooks/webhook1/webhook1.required-scope.iml.json"
+                }
+            }
+        }
+    },
+    "origins": [
+        {
+            "label": "Origin",
+            "baseUrl": "https://eu2.make.com/api",
+            "appId": "max-app-6xpj38",
+            "appVersion": 1,
+            "idMapping": {
+                "connection": [
+                    {
+                        "local": "connection1",
+                        "remote": "max-app-6xpj38"
+                    }
+                ],
+                "module": [
+                    {
+                        "local": "getBotInfo",
+                        "remote": "getBotInfo"
+                    },
+                    {
+                        "local": "sendmessage",
+                        "remote": "sendmessage"
+                    },
+                    {
+                        "local": "watchUpdates",
+                        "remote": "watchUpdates"
+                    }
+                ],
+                "function": [],
+                "rpc": [],
+                "webhook": [
+                    {
+                        "local": "webhook1",
+                        "remote": "max-app-6xpj38"
+                    }
+                ]
+            },
+            "apikeyFile": "../.secrets/apikey2"
+        }
+    ]
+}

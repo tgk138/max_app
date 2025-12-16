@@ -1,0 +1,8 @@
+[
+  {
+    "name": "apikey",
+    "type": "password",
+    "label": "MAX access_token",
+    "required": true
+  }
+]

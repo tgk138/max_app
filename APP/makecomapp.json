@@ -1,0 +1,140 @@
+{
+    "fileVersion": 1,
+    "origins": [
+        {
+            "label": "Production",
+            "baseUrl": "https://eu2.make.com/api",
+            "appId": "max-app-6xpj38",
+            "appVersion": 1,
+            "apikeyFile": "../.secrets/apikey",
+            "idMapping": {
+                "connection": [
+                    {
+                        "local": "maxApi",
+                        "remote": "max-app-6xpj38"
+                    }
+                ],
+                "module": [
+                    {
+                        "local": "getBotInfo",
+                        "remote": "getBotInfo"
+                    },
+                    {
+                        "local": "sendMessage",
+                        "remote": "sendmessage"
+                    },
+                    {
+                        "local": "getMessages",
+                        "remote": "watchUpdates"
+                    }
+                ],
+                "function": [],
+                "rpc": [],
+                "webhook": [
+                    {
+                        "local": "maxUpdates",
+                        "remote": "max-app-6xpj38"
+                    }
+                ]
+            }
+        }
+    ],
+    "collections": [
+        {
+            "name": "max-api",
+            "label": "MAX Platform API",
+            "description": "Модули для работы с MAX Platform API"
+        }
+    ],
+    "generalCodeFiles": {
+        "base": null,
+        "common": null,
+        "readme": "README.md",
+        "groups": null
+    },
+    "components": {
+        "connection": {
+            "maxApi": {
+                "label": "MAX Platform API Connection",
+                "codeFiles": {
+                    "main": "connections/max-api.js",
+                    "common": null
+                }
+            }
+        },
+        "module": {
+            "getBotInfo": {
+                "label": "Get Bot Info",
+                "codeFiles": {
+                    "main": "modules/bot-info.js",
+                    "common": null
+                }
+            },
+            "sendMessage": {
+                "label": "Send Message",
+                "codeFiles": {
+                    "main": "modules/send-message.js",
+                    "common": null
+                }
+            },
+            "getMessages": {
+                "label": "Get Messages",
+                "codeFiles": {
+                    "main": "modules/get-messages.js",
+                    "common": null
+                }
+            },
+            "editMessage": {
+                "label": "Edit Message",
+                "codeFiles": {
+                    "main": "modules/edit-message.js",
+                    "common": null
+                }
+            },
+            "deleteMessage": {
+                "label": "Delete Message",
+                "codeFiles": {
+                    "main": "modules/delete-message.js",
+                    "common": null
+                }
+            },
+            "getChats": {
+                "label": "Get Chats",
+                "codeFiles": {
+                    "main": "modules/get-chats.js",
+                    "common": null
+                }
+            },
+            "getChat": {
+                "label": "Get Chat",
+                "codeFiles": {
+                    "main": "modules/get-chat.js",
+                    "common": null
+                }
+            },
+            "uploadFile": {
+                "label": "Upload File",
+                "codeFiles": {
+                    "main": "modules/upload-file.js",
+                    "common": null
+                }
+            },
+            "answerCallback": {
+                "label": "Answer Callback",
+                "codeFiles": {
+                    "main": "modules/answer-callback.js",
+                    "common": null
+                }
+            }
+        },
+        "webhook": {
+            "maxUpdates": {
+                "label": "Watch Updates",
+                "codeFiles": {
+                    "main": "webhooks/updates.js",
+                    "common": null
+                }
+            }
+        }
+    }
+}

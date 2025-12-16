@@ -1,0 +1,8 @@
+{
+  "baseUrl": "https://platform-api.max.ru",
+  "response": {
+    "error": {
+      "message": "[{{statusCode}}] {{body}}"
+    }
+  }
+}

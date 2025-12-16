@@ -1,0 +1,32 @@
+[
+  {
+    "name": "user_id",
+    "type": "number",
+    "label": "Recipient user_id",
+    "required": false
+  },
+  {
+    "name": "chat_id",
+    "type": "number",
+    "label": "Recipient chat_id",
+    "required": false
+  },
+  {
+    "name": "text",
+    "type": "text",
+    "label": "Message text",
+    "required": true
+  },
+  {
+    "name": "format",
+    "type": "text",
+    "label": "Text format (markdown/html)",
+    "required": false
+  },
+  {
+    "name": "disable_link_preview",
+    "type": "boolean",
+    "label": "Disable link preview",
+    "required": false
+  }
+]

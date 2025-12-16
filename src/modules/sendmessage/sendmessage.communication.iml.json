@@ -1,0 +1,20 @@
+{
+  "url": "/messages",
+  "method": "POST",
+  "headers": {
+    "Authorization": "{{connection.apikey}}",
+    "Content-Type": "application/json"
+  },
+  "qs": {
+    "user_id": "{{parameters.user_id}}",
+    "chat_id": "{{parameters.chat_id}}",
+    "disable_link_preview": "{{parameters.disable_link_preview}}"
+  },
+  "body": {
+    "text": "{{parameters.text}}",
+    "format": "{{parameters.format}}"
+  },
+  "response": {
+    "output": "{{body.message}}"
+  }
+}

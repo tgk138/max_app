@@ -1,0 +1,11 @@
+{
+  "url": "/subscriptions",
+  "method": "DELETE",
+  "headers": {
+    "Authorization": "{{connection.apikey}}",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "url": "{{webhook.subscriptionUrl}}"
+  }
+}

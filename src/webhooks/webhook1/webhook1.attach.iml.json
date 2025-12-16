@@ -1,0 +1,16 @@
+{
+  "url": "/subscriptions",
+  "method": "POST",
+  "headers": {
+    "Authorization": "{{connection.apikey}}",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "url": "{{webhook.url}}"
+  },
+  "response": {
+    "data": {
+      "subscriptionUrl": "{{webhook.url}}"
+    }
+  }
+}
