@@ -66,7 +66,15 @@
                 }
             }
         },
-        "function": {},
+        "function": {
+            "prepareSendMessageBody": {
+                "label": "Prepare Send Message Body",
+                "description": "Prepares request body and query parameters for sending a message via MAX Bot API",
+                "codeFiles": {
+                    "code": "functions/prepare-send-message-body/prepare-send-message-body.code.js"
+                }
+            }
+        },
         "rpc": {},
         "webhook": {
             "webhook1": {
@@ -112,7 +120,12 @@
                         "remote": "watchUpdates"
                     }
                 ],
-                "function": [],
+                "function": [
+                    {
+                        "local": "prepareSendMessageBody",
+                        "remote": "prepareSendMessageBody"
+                    }
+                ],
                 "rpc": [],
                 "webhook": [
                     {

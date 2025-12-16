@@ -1,0 +1,14 @@
+{
+  "url": "",
+  "method": "GET",
+  "headers": {
+    "Authorization": "Bearer {{parameters.accessToken}}"
+  },
+  "response": {
+    "data": {
+      "accessToken": "{{parameters.accessToken}}"
+    },
+    "valid": { "condition": "{{length(parameters.accessToken) > 10}}" },
+    "error": { "message": "❌ Пустой или слишком короткий OAuth-токен" }
+  }
+}

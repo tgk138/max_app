@@ -1,0 +1,111 @@
+[
+  {
+    "name": "method",
+    "type": "select",
+    "label": "Метод API",
+    "required": true,
+    "options": [
+      { "label": "Топ запросов (topRequests)", "value": "topRequests",
+        "nested": [
+          {
+            "name": "numPhrases",
+            "type": "integer",
+            "label": "Количество фраз",
+            "required": false,
+            "default": 50,
+            "help": "1–2000 (по умолчанию 50)"
+          }
+        ]
+      },
+      { "label": "Динамика (dynamics)", "value": "dynamics",
+        "nested": [
+          {
+            "name": "period",
+            "type": "select",
+            "label": "Период",
+            "required": true,
+            "options": [
+              { "label": "Месячно", "value": "monthly" },
+              { "label": "Еженедельно", "value": "weekly" },
+              { "label": "Ежедневно", "value": "daily" }
+            ]
+          },
+          {
+            "name": "fromDate",
+            "type": "date",
+            "label": "Дата начала",
+            "required": true,
+            "help": "Для monthly система автоматически установит 1 число выбранного месяца"
+          },
+          {
+            "name": "toDate",
+            "type": "date",
+            "label": "Дата окончания",
+            "required": false,
+            "help": "Для monthly система автоматически установит последнее число выбранного месяца"
+          }
+        ]
+      },
+      { "label": "Распределение по регионам (regions)", "value": "regions",
+        "nested": [
+          {
+            "name": "regionLevel",
+            "type": "select",
+            "label": "Уровень регионов",
+            "required": false,
+            "default": "all",
+            "options": [
+              { "label": "Все (страны + регионы + города)", "value": "all" },
+              { "label": "Только регионы/области", "value": "regions" },
+              { "label": "Только города", "value": "cities" }
+            ]
+          }
+        ]
+      }
+    ],
+    "help": "Выберите метод Wordstat API"
+  },
+  {
+    "name": "phrase",
+    "type": "text",
+    "label": "Фраза",
+    "required": true,
+    "help": "Фраза для анализа"
+  },
+  {
+    "name": "regionId",
+    "type": "select",
+    "label": "Регион (ID)",
+    "required": false,
+    "options": { "store": "rpc://wordstatRegionsStore" },
+    "rpc": {
+      "label": "Поиск/фильтр регионов…",
+      "url": "rpc://wordstatRegionsStore",
+      "parameters": [
+        { "name": "q", "label": "Фильтр по названию/ID", "type": "text" },
+        { "name": "level", "label": "Уровень", "type": "select", "default": "all",
+          "options": [
+            { "label": "Все уровни", "value": "all" },
+            { "label": "Только города", "value": "cities" },
+            { "label": "Только регионы/области", "value": "regions" }
+          ]
+        }
+      ]
+    },
+    "help": "Выберите регион. Пусто = все регионы"
+  },
+  {
+    "name": "devices",
+    "type": "select",
+    "label": "Тип устройств",
+    "required": false,
+    "default": "all",
+    "options": [
+      { "label": "Все устройства", "value": "all" },
+      { "label": "Десктоп", "value": "desktop" },
+      { "label": "Телефон", "value": "phone" },
+      { "label": "Планшет", "value": "tablet" }
+    ],
+    "help": "Тип устройства для анализа"
+  }
+]

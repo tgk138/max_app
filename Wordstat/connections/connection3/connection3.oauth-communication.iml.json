@@ -1,0 +1,89 @@
+{
+  "authorize": {
+    "url": "https://oauth.yandex.ru/authorize",
+    "qs": {
+      "scope": "{{join(oauth.scope, ',')}}",
+      "client_id": "{{ifempty(parameters.clientId, common.clientId)}}",
+      "redirect_uri": "{{oauth.localRedirectUri}}",
+      "response_type": "code"
+    },
+    "response": {
+      "temp": {
+        "code": "{{query.code}}"
+      }
+    }
+  },
+  "token": {
+    "condition": "{{temp.code}}",
+    "url": "https://oauth.yandex.ru/token",
+    "method": "POST",
+    "body": {
+      "code": "{{temp.code}}",
+      "client_id": "{{ifempty(parameters.clientId, common.clientId)}}",
+      "grant_type": "authorization_code",
+      "redirect_uri": "{{oauth.localRedirectUri}}",
+      "client_secret": "{{ifempty(parameters.clientSecret, common.clientSecret)}}"
+    },
+    "type": "urlencoded",
+    "response": {
+      "data": {
+        "expires": "{{addSeconds(now, body.expires_in)}}",
+        "accessToken": "{{body.access_token}}",
+        "refreshToken": "{{body.refresh_token}}"
+      }
+    },
+    "log": {
+      "sanitize": [
+        "request.body.code",
+        "request.body.client_secret",
+        "response.body.access_token",
+        "response.body.refresh_token"
+      ]
+    }
+  },
+  "refresh": {
+    "condition": "{{data.expires < addMinutes(now, 1)}}",
+    "url": "https://oauth.yandex.ru/token",
+    "method": "POST",
+    "body": {
+      "client_id": "{{ifempty(parameters.clientId, common.clientId)}}",
+      "grant_type": "refresh_token",
+      "client_secret": "{{ifempty(parameters.clientSecret, common.clientSecret)}}",
+      "refresh_token": "{{data.refreshToken}}"
+    },
+    "type": "urlencoded",
+    "response": {
+      "data": {
+        "expires": "{{addSeconds(now, body.expires_in)}}",
+        "accessToken": "{{body.access_token}}",
+        "refreshToken": "{{body.refresh_token}}"
+      }
+    },
+    "log": {
+      "sanitize": [
+        "request.body.client_secret",
+        "request.body.refresh_token",
+        "response.body.access_token",
+        "response.body.refresh_token"
+      ]
+    }
+  },
+  "info": {
+    "url": "https://login.yandex.ru/info",
+    "headers": {
+      "Authorization": "Bearer {{connection.accessToken}}"
+    },
+    "response": {
+      "uid": "{{body.id}}",
+      "metadata": {
+        "type": "text",
+        "value": "{{body.real_name}}"
+      }
+    },
+    "log": {
+      "sanitize": [
+        "request.headers.authorization"
+      ]
+    }
+  }
+}

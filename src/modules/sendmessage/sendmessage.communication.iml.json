@@ -6,14 +6,10 @@
     "Content-Type": "application/json"
   },
   "qs": {
-    "user_id": "{{parameters.user_id}}",
     "chat_id": "{{parameters.chat_id}}",
-    "disable_link_preview": "{{parameters.disable_link_preview}}"
+    "disable_link_preview": "{{if(parameters.disable_link_preview == 'true', true, if(parameters.disable_link_preview == 'false', false, undefined))}}"
   },
-  "body": {
-    "text": "{{parameters.text}}",
-    "format": "{{parameters.format}}"
-  },
+  "body": "{{prepareSendMessageBody(parameters)}}",
   "response": {
     "output": {
       "sender": "{{body.message.sender}}",

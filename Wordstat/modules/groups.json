@@ -1,0 +1,10 @@
+[
+	{
+		"label": "Other",
+		"modules": [
+			"base",
+			"base2",
+			"Universal"
+		]
+	}
+]

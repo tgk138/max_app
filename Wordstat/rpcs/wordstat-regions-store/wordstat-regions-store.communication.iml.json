@@ -1,0 +1,45 @@
+[
+  {
+    "url": "https://api.wordstat.yandex.net/v1/getRegionsTree",
+    "method": "POST",
+    "headers": {
+      "Authorization": "Bearer {{connection.accessToken}}",
+      "X-Client-Id": "{{connection.clientId}}",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {},
+    "repeat": {
+      "condition": "{{statusCode == 429 || statusCode == 503}}",
+      "delay": 3000,
+      "limit": 10
+    },
+    "response": {
+      "temp": {
+        "tree": "{{body}}",
+        "flatted": "{{flattenWordstatRegions(body, parameters.q, ifempty(parameters.level,'all'), parseNumber(ifempty(parameters.limit, 2000)))}}"
+      },
+      "valid": "{{statusCode >= 200 && statusCode < 300}}",
+      "error": {
+        "401": { "message": "❌ 401 Unauthorized — проверь токен (Bearer).", "type": "InvalidAccessTokenError" },
+        "403": { "message": "❌ 403 Forbidden — нет доступа к Wordstat API для этого токена/ClientId.", "type": "InvalidConfigurationError" },
+        "429": { "message": "⏳ 429 Rate limit — квота исчерпана. Повторы исчерпаны.", "type": "RateLimitError" },
+        "503": { "message": "⏳ 503 Service Unavailable — сервис временно недоступен. Повторы исчерпаны.", "type": "ConnectionError" },
+        "*":   { "message": "❌ Ошибка getRegionsTree ({{statusCode}})", "type": "RuntimeError" }
+      }
+    }
+  },
+  {
+  "url": "",
+  "method": "GET",
+  "condition": "{{statusCode >= 200 && statusCode < 300}}",
+  "response": {
+    "iterate": {
+      "container": "{{if(length(temp.flatted) > 0, temp.flatted, [])}}"
+    },
+    "output": {
+      "label": "{{item.label}}",
+      "value": "{{parseNumber(item.value)}}"
+    }
+  }
+}
+]

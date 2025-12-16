@@ -1,0 +1,188 @@
+{
+    "fileVersion": 1,
+    "generalCodeFiles": {
+        "base": "general/base.iml.json",
+        "common": "general/common.json",
+        "readme": "README.md",
+        "groups": "modules/groups.json"
+    },
+    "components": {
+        "connection": {
+            "connection2": {
+                "label": "123",
+                "connectionType": "basic",
+                "codeFiles": {
+                    "communication": "connections/connection2/connection2.communication.iml.json",
+                    "params": "connections/connection2/connection2.params.iml.json",
+                    "common": "connections/connection2/connection2.common.json"
+                }
+            },
+            "connection3": {
+                "label": "OAuth токенV2",
+                "connectionType": "oauth",
+                "codeFiles": {
+                    "communication": "connections/connection3/connection3.oauth-communication.iml.json",
+                    "params": "connections/connection3/connection3.params.iml.json",
+                    "common": "connections/connection3/connection3.common.json",
+                    "scopeList": "connections/connection3/connection3.scope-list.iml.json",
+                    "defaultScope": "connections/connection3/connection3.default-scope.iml.json",
+                    "installSpec": "connections/connection3/connection3.install-spec.iml.json",
+                    "installDirectives": "connections/connection3/connection3.install-directives.iml.json"
+                }
+            },
+            "connection1": {
+                "label": "OAuth токен",
+                "connectionType": "oauth",
+                "codeFiles": {
+                    "communication": "connections/connection1/connection1.oauth-communication.iml.json",
+                    "params": "connections/connection1/connection1.params.iml.json",
+                    "common": "connections/connection1/connection1.common.json",
+                    "scopeList": "connections/connection1/connection1.scope-list.iml.json",
+                    "defaultScope": "connections/connection1/connection1.default-scope.iml.json",
+                    "installSpec": "connections/connection1/connection1.install-spec.iml.json",
+                    "installDirectives": "connections/connection1/connection1.install-directives.iml.json"
+                }
+            }
+        },
+        "module": {
+            "base": {
+                "label": "Базовый",
+                "description": "вордстат\n",
+                "moduleType": "action",
+                "actionCrud": null,
+                "connection": "connection3",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/base/base.communication.iml.json",
+                    "staticParams": "modules/base/base.static-params.iml.json",
+                    "mappableParams": "modules/base/base.mappable-params.iml.json",
+                    "interface": "modules/base/base.interface.iml.json",
+                    "samples": "modules/base/base.samples.iml.json",
+                    "scope": "modules/base/base.scope.iml.json"
+                }
+            },
+            "base2": {
+                "label": "Базовый_2",
+                "description": "Базовый_2",
+                "moduleType": "universal",
+                "connection": "connection3",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/base2/base2.communication.iml.json",
+                    "staticParams": "modules/base2/base2.static-params.iml.json",
+                    "mappableParams": "modules/base2/base2.mappable-params.iml.json",
+                    "interface": "modules/base2/base2.interface.iml.json",
+                    "samples": "modules/base2/base2.samples.iml.json",
+                    "scope": "modules/base2/base2.scope.iml.json"
+                }
+            },
+            "Universal": {
+                "label": "Universal",
+                "description": "Universal",
+                "moduleType": "universal",
+                "connection": "connection3",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/universal/universal.communication.iml.json",
+                    "staticParams": "modules/universal/universal.static-params.iml.json",
+                    "mappableParams": "modules/universal/universal.mappable-params.iml.json",
+                    "interface": "modules/universal/universal.interface.iml.json",
+                    "samples": "modules/universal/universal.samples.iml.json",
+                    "scope": "modules/universal/universal.scope.iml.json"
+                }
+            }
+        },
+        "function": {
+            "buildTopRequestsBody": {
+                "codeFiles": {
+                    "code": "functions/build-top-requests-body/build-top-requests-body.code.js",
+                    "test": "functions/build-top-requests-body/build-top-requests-body.test.js"
+                }
+            },
+            "flattenWordstatRegions": {
+                "codeFiles": {
+                    "code": "functions/flatten-wordstat-regions/flatten-wordstat-regions.code.js",
+                    "test": "functions/flatten-wordstat-regions/flatten-wordstat-regions.test.js"
+                }
+            },
+            "slovaList": {
+                "codeFiles": {
+                    "code": "functions/slova-list/slova-list.code.js",
+                    "test": "functions/slova-list/slova-list.test.js"
+                }
+            }
+        },
+        "rpc": {
+            "wordstatRegionsStore": {
+                "label": "wordstatRegionsStore",
+                "connection": "connection3",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "rpcs/wordstat-regions-store/wordstat-regions-store.communication.iml.json",
+                    "params": "rpcs/wordstat-regions-store/wordstat-regions-store.params.iml.json"
+                }
+            }
+        },
+        "webhook": {}
+    },
+    "origins": [
+        {
+            "label": "Origin",
+            "baseUrl": "https://eu2.make.com/api",
+            "appId": "custom-app-0bktdb",
+            "appVersion": 1,
+            "idMapping": {
+                "connection": [
+                    {
+                        "local": "connection2",
+                        "remote": "custom-app-0bktdb2"
+                    },
+                    {
+                        "local": "connection3",
+                        "remote": "custom-app-0bktdb3"
+                    },
+                    {
+                        "local": "connection1",
+                        "remote": "custom-app-0bktdb"
+                    }
+                ],
+                "module": [
+                    {
+                        "local": "base",
+                        "remote": "base"
+                    },
+                    {
+                        "local": "base2",
+                        "remote": "base2"
+                    },
+                    {
+                        "local": "Universal",
+                        "remote": "Universal"
+                    }
+                ],
+                "function": [
+                    {
+                        "local": "buildTopRequestsBody",
+                        "remote": "buildTopRequestsBody"
+                    },
+                    {
+                        "local": "flattenWordstatRegions",
+                        "remote": "flattenWordstatRegions"
+                    },
+                    {
+                        "local": "slovaList",
+                        "remote": "slovaList"
+                    }
+                ],
+                "rpc": [
+                    {
+                        "local": "wordstatRegionsStore",
+                        "remote": "wordstatRegionsStore"
+                    }
+                ],
+                "webhook": []
+            },
+            "apikeyFile": "../.secrets/apikey5"
+        }
+    ]
+}

@@ -1,0 +1,34 @@
+{
+	"url": "https://api.wordstat.yandex.net/v1/topRequests",
+	"method": "POST",
+	"headers": {
+		"Authorization": "Bearer {{connection.accessToken}}",
+		"X-Client-Id": "{{connection.clientId}}",
+		"Content-Type": "application/json; charset=utf-8"
+	},
+	"body": "{{ buildTopRequestsBody(parameters) }}",
+	"repeat": {
+		"condition": "{{statusCode == 429 || statusCode == 503}}",
+		"delay": 3000,
+		"limit": 10
+	},
+	"error": {
+		"400": { "message": "❌ 400: Неверные параметры topRequests", "type": "InvalidConfigurationError" },
+		"401": { "message": "❌ 401 Unauthorized — проверь токен", "type": "InvalidAccessTokenError" },
+		"403": { "message": "❌ 403 Forbidden — нет доступа к Wordstat API", "type": "InvalidConfigurationError" },
+		"429": { "message": "⏳ 429 Превышена квота. Повторы исчерпаны", "type": "RateLimitError" },
+		"503": { "message": "⏳ 503 Сервис недоступен. Повторы исчерпаны", "type": "ConnectionError" },
+		"*":   { "message": "❌ Ошибка topRequests ({{statusCode}})", "type": "RuntimeError" }
+	},
+	"response": {
+		"valid": "{{statusCode >= 200 && statusCode < 300}}",
+		"output": {
+			"regionsUsed": "{{if(parameters.regionId, [parseNumber(parameters.regionId)], [])}}",
+			"devicesUsed": "{{ifempty(parameters.devices, 'all')}}",
+			"requestPhrase": "{{body.requestPhrase}}",
+			"totalCount": "{{body.totalCount}}",
+			"topRequests": "{{body.topRequests}}",
+			"phrases": "{{slovaList(body.topRequests, ', ')}}"
+		}
+	}
+}

@@ -1,32 +1,104 @@
 [
   {
-    "name": "user_id",
-    "type": "number",
-    "label": "Recipient user_id",
-    "required": false
-  },
-  {
     "name": "chat_id",
-    "type": "number",
-    "label": "Recipient chat_id",
-    "required": false
+    "type": "text",
+    "label": "Chat ID",
+    "required": true,
+    "help": "Enter the unique identifier for the target chat or username of the target channel (in the format @channelusername, or @supergroupusername)."
   },
   {
     "name": "text",
     "type": "text",
-    "label": "Message text",
-    "required": true
+    "label": "Text",
+    "required": true,
+    "help": "Enter or map the message text to send."
   },
   {
-    "name": "format",
+    "name": "message_thread_id",
     "type": "text",
-    "label": "Text format (markdown/html)",
-    "required": false
+    "label": "Message Thread ID",
+    "required": false,
+    "help": "Unique identifier for the target message thread (topic) of the forum. For forum supergroups only."
+  },
+  {
+    "name": "parse_mode",
+    "type": "select",
+    "label": "Parse Mode",
+    "required": false,
+    "options": [
+      {
+        "value": "",
+        "label": "Empty"
+      },
+      {
+        "value": "markdown",
+        "label": "Markdown"
+      },
+      {
+        "value": "html",
+        "label": "HTML"
+      }
+    ],
+    "help": "Select Markdown-style or HTML-style of the text, if you want MAX apps to show bold, italic, fixed-width text or inline URLs in your bot's message."
+  },
+  {
+    "name": "disable_notifications",
+    "type": "select",
+    "label": "Disable Notifications",
+    "required": false,
+    "advanced": true,
+    "options": [
+      {
+        "value": "",
+        "label": "Empty"
+      },
+      {
+        "value": "true",
+        "label": "Yes"
+      },
+      {
+        "value": "false",
+        "label": "No"
+      }
+    ],
+    "help": "Choose if to send the message silently. iOS users will not receive a notification, Android users will receive a notification with no sound."
   },
   {
     "name": "disable_link_preview",
-    "type": "boolean",
-    "label": "Disable link preview",
-    "required": false
+    "type": "select",
+    "label": "Disable Link Previews",
+    "required": false,
+    "advanced": true,
+    "options": [
+      {
+        "value": "",
+        "label": "Empty"
+      },
+      {
+        "value": "true",
+        "label": "Yes"
+      },
+      {
+        "value": "false",
+        "label": "No"
+      }
+    ],
+    "help": "Choose if to disable link previews for links in this message."
+  },
+  {
+    "name": "original_message_id",
+    "type": "text",
+    "label": "Original Message ID",
+    "required": false,
+    "advanced": true,
+    "help": "Enter the ID of the original message to reply to."
+  },
+  {
+    "name": "reply_markup",
+    "type": "text",
+    "label": "Reply Markup",
+    "required": false,
+    "advanced": true,
+    "help": "Enter additional interface options that are a JSON-serialized object including an inline keyboard, a custom reply keyboard, instructions to remove the reply keyboard or instructions to force a reply from the user, e.g. {\"inline_keyboard\":[[{\"text\":\"Some button text 2\",\"url\":\"https://botpress.org\"}]]} or {\"keyboard\":[[\"Yes\",\"No\"],[\"Maybe\"]]}. Note: keyboard cannot be used with channels."
   }
 ]

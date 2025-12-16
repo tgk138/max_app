@@ -1,0 +1,55 @@
+[
+	{
+		"name": "phrase",
+		"type": "text",
+		"label": "Фраза",
+		"required": true,
+		"help": "Ключевая фраза для topRequests"
+	},
+	{
+		"name": "numPhrases",
+		"type": "integer",
+		"label": "Количество фраз",
+		"required": false,
+		"default": 50,
+		"help": "1–2000 (по умолчанию 50)"
+	},
+	{
+		"name": "regionId",
+		"type": "select",
+		"label": "Регион (ID)",
+		"required": false,
+		"options": { "store": "rpc://wordstatRegionsStore" },
+		"rpc": {
+			"label": "Поиск/фильтр регионов…",
+			"url": "rpc://wordstatRegionsStore",
+			"parameters": [
+				{ "name": "q", "label": "Фильтр по названию/ID", "type": "text" },
+				{ "name": "level", "label": "Уровень", "type": "select", "default": "all",
+					"options": [
+						{ "label": "Все уровни", "value": "all" },
+						{ "label": "Только города", "value": "cities" },
+						{ "label": "Только регионы/области", "value": "regions" }
+					]
+				}
+			]
+		},
+		"help": "Выберите один регион. Пусто = все регионы."
+	},
+	{
+		"name": "devices",
+		"type": "select",
+		"label": "Тип устройств",
+		"required": false,
+		"default": "all",
+		"options": [
+			{ "label": "all (по умолчанию)", "value": "all" },
+			{ "label": "десктоп", "value": "desktop" },
+			{ "label": "телефон", "value": "phone" },
+			{ "label": "планшет", "value": "tablet" }
+		],
+		"help": "Один выбор из списка. Пусто → all."
+	}
+]
+
+

@@ -1,0 +1,42 @@
+{
+  "url": "https://api.wordstat.yandex.net/v1/{{parameters.method}}",
+  "method": "POST",
+  "headers": {
+    "Authorization": "Bearer {{connection.accessToken}}",
+    "X-Client-Id": "{{connection.clientId}}",
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "phrase": "{{parameters.phrase}}",
+    "numPhrases": "{{if(parameters.method == 'topRequests', parseNumber(ifempty(parameters.numPhrases, 50)))}}",
+    "period": "{{if(parameters.method == 'dynamics', parameters.period)}}",
+    "fromDate": "{{if(parameters.method == 'dynamics', if(parameters.period == 'monthly', formatDate(setDay(parseDate(parameters.fromDate; 'DD.MM.YYYY HH:mm'); 1); 'YYYY-MM-DD'), formatDate(parseDate(parameters.fromDate; 'DD.MM.YYYY HH:mm'); 'YYYY-MM-DD')))}}",
+    "toDate": "{{if(parameters.method == 'dynamics', if(parameters.period == 'monthly', formatDate(addDays(setDay(addMonths(parseDate(parameters.toDate; 'DD.MM.YYYY HH:mm'); 1); 1); -1); 'YYYY-MM-DD'), formatDate(parseDate(parameters.toDate; 'DD.MM.YYYY HH:mm'); 'YYYY-MM-DD')))}}",
+    "regions": "{{if(parameters.regionId, [parseNumber(parameters.regionId)], if(parameters.method == 'regions', parameters.regionLevel, []))}}",
+    "devices": "{{if(parameters.devices == 'all', [], [ifempty(parameters.devices, 'all')])}}"
+  },
+  "repeat": {
+    "condition": "{{statusCode == 429 || statusCode == 503}}",
+    "delay": 3000,
+    "limit": 10
+  },
+  "valid": "{{statusCode >= 200 && statusCode < 300}}",
+  "error": {
+    "400": { "message": "❌ 400: Неверные параметры для {{parameters.method}}", "type": "InvalidConfigurationError" },
+    "401": { "message": "❌ 401 Unauthorized — проверь токен", "type": "InvalidAccessTokenError" },
+    "429": { "message": "⏳ 429 Превышена квота. Повторы исчерпаны", "type": "RateLimitError" },
+    "503": { "message": "⏳ 503 Сервис недоступен. Повторы исчерпаны", "type": "ConnectionError" },
+    "*":   { "message": "❌ Ошибка {{parameters.method}} ({{statusCode}})", "type": "RuntimeError" }
+  },
+  "response": {
+    "output": {
+      "method": "{{parameters.method}}",
+      "requestPhrase": "{{body.requestPhrase}}",
+      "totalCount": "{{body.totalCount}}",
+      "topRequests": "{{body.topRequests}}",
+      "dynamics": "{{body.dynamics}}",
+      "regions": "{{body.regions}}",
+      "phrases": "{{if(parameters.method == 'topRequests' && body.topRequests, slovaList(body.topRequests, ', '), null)}}"
+    }
+  }
+}

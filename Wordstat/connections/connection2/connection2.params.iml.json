@@ -1,0 +1,9 @@
+[
+  {
+    "name": "accessToken",
+    "label": "OAuth токен (Wordstat/Direct)",
+    "help": "Вставьте OAuth токен. [Пост на канале](https://t.me/maya_pro).",
+    "type": "password",
+    "required": true
+  }
+]
