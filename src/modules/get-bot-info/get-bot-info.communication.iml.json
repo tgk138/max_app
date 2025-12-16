@@ -1,6 +1,9 @@
 {
   "url": "/me",
   "method": "GET",
+  "headers": {
+    "Authorization": "{{connection.apikey}}"
+  },
   "response": {
     "output": "{{body}}"
   }
