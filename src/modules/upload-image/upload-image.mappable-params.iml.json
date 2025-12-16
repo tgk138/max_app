@@ -1,0 +1,19 @@
+[
+  {
+    "name": "type",
+    "type": "select",
+    "label": "File Type",
+    "required": true,
+    "options": [
+      {
+        "value": "image",
+        "label": "Image"
+      },
+      {
+        "value": "file",
+        "label": "File"
+      }
+    ],
+    "help": "Select the type of file to upload."
+  }
+]

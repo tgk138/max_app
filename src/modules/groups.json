@@ -4,7 +4,9 @@
 		"modules": [
 			"getBotInfo",
 			"watchUpdates",
-			"sendmessage"
+			"sendmessage",
+			"sendphoto",
+			"uploadImage"
 		]
 	}
 ]

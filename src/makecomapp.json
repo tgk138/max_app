@@ -64,6 +64,38 @@
                     "interface": "modules/watch-updates/watch-updates.interface.iml.json",
                     "samples": "modules/watch-updates/watch-updates.samples.iml.json"
                 }
+            },
+            "sendphoto": {
+                "label": "Send Photo",
+                "description": "Send Photo",
+                "moduleType": "action",
+                "actionCrud": "create",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/sendphoto/sendphoto.communication.iml.json",
+                    "staticParams": "modules/sendphoto/sendphoto.static-params.iml.json",
+                    "mappableParams": "modules/sendphoto/sendphoto.mappable-params.iml.json",
+                    "interface": "modules/sendphoto/sendphoto.interface.iml.json",
+                    "samples": "modules/sendphoto/sendphoto.samples.iml.json",
+                    "scope": "modules/sendphoto/sendphoto.scope.iml.json"
+                }
+            },
+            "uploadImage": {
+                "label": "Upload Image",
+                "description": "Get upload URL for image file via /uploads?type=image",
+                "moduleType": "action",
+                "actionCrud": "create",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/upload-image/upload-image.communication.iml.json",
+                    "staticParams": "modules/upload-image/upload-image.static-params.iml.json",
+                    "mappableParams": "modules/upload-image/upload-image.mappable-params.iml.json",
+                    "interface": "modules/upload-image/upload-image.interface.iml.json",
+                    "samples": "modules/upload-image/upload-image.samples.iml.json",
+                    "scope": "modules/upload-image/upload-image.scope.iml.json"
+                }
             }
         },
         "function": {
@@ -72,6 +104,13 @@
                 "description": "Prepares request body and query parameters for sending a message via MAX Bot API",
                 "codeFiles": {
                     "code": "functions/prepare-send-message-body/prepare-send-message-body.code.js"
+                }
+            },
+            "prepareSendPhotoBody": {
+                "label": "Prepare Send Photo Body",
+                "description": "Prepares request body and query parameters for sending a photo via MAX Bot API",
+                "codeFiles": {
+                    "code": "functions/prepare-send-photo-body/prepare-send-photo-body.code.js"
                 }
             }
         },
@@ -118,12 +157,24 @@
                     {
                         "local": "watchUpdates",
                         "remote": "watchUpdates"
+                    },
+                    {
+                        "local": "sendphoto",
+                        "remote": "sendphoto"
+                    },
+                    {
+                        "local": "uploadImage",
+                        "remote": "uploadImage"
                     }
                 ],
                 "function": [
                     {
                         "local": "prepareSendMessageBody",
                         "remote": "prepareSendMessageBody"
+                    },
+                    {
+                        "local": "prepareSendPhotoBody",
+                        "remote": "prepareSendPhotoBody"
                     }
                 ],
                 "rpc": [],

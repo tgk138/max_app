@@ -1,0 +1,16 @@
+{
+  "url": "/uploads",
+  "method": "POST",
+  "headers": {
+    "Authorization": "{{connection.apikey}}"
+  },
+  "qs": {
+    "type": "{{parameters.type}}"
+  },
+  "response": {
+    "output": {
+      "url": "{{body.url}}",
+      "token": "{{body.token}}"
+    }
+  }
+}

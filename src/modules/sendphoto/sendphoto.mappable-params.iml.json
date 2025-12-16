@@ -1,0 +1,138 @@
+[
+  {
+    "name": "chat_id",
+    "type": "text",
+    "label": "Chat ID",
+    "required": true,
+    "help": "Enter the unique identifier for the target chat or username of the target channel (in the format @channelusername, or @supergroupusername)."
+  },
+  {
+    "name": "send_by",
+    "type": "select",
+    "label": "Send by",
+    "required": true,
+    "options": [
+      {
+        "value": "url",
+        "label": "HTTP URL"
+      },
+      {
+        "value": "file_id",
+        "label": "File ID"
+      },
+      {
+        "value": "file",
+        "label": "File"
+      }
+    ],
+    "help": "Select if to send using data, by HTTP URL or by file ID."
+  },
+  {
+    "name": "file_url",
+    "type": "text",
+    "label": "Photo URL",
+    "required": false,
+    "help": "Enter the HTTP URL of the photo to send. Required if Send by is set to HTTP URL."
+  },
+  {
+    "name": "file_token",
+    "type": "text",
+    "label": "File ID",
+    "required": false,
+    "help": "Enter the file ID (token) of the photo. Required if Send by is set to File ID."
+  },
+  {
+    "name": "file_name",
+    "type": "text",
+    "label": "File Name",
+    "required": false,
+    "help": "Enter a filename. Required if Send by is set to File."
+  },
+  {
+    "name": "data",
+    "type": "text",
+    "label": "Data",
+    "required": false,
+    "help": "Map the content data. Required if Send by is set to File."
+  },
+  {
+    "name": "content_type",
+    "type": "text",
+    "label": "Content Type",
+    "required": false,
+    "help": "Select or enter the MIME type of data. Optional if Send by is set to File."
+  },
+  {
+    "name": "caption",
+    "type": "text",
+    "label": "Caption",
+    "required": true,
+    "help": "Enter the photo caption."
+  },
+  {
+    "name": "message_thread_id",
+    "type": "text",
+    "label": "Message Thread ID",
+    "required": false,
+    "help": "Unique identifier for the target message thread (topic) of the forum. For forum supergroups only."
+  },
+  {
+    "name": "parse_mode",
+    "type": "select",
+    "label": "Parse Mode",
+    "required": false,
+    "options": [
+      {
+        "value": "",
+        "label": "Empty"
+      },
+      {
+        "value": "markdown",
+        "label": "Markdown"
+      },
+      {
+        "value": "html",
+        "label": "HTML"
+      }
+    ],
+    "help": "Select Markdown-style or HTML-style of the text, if you want MAX apps to show bold, italic, fixed-width text or inline URLs in your bot's message."
+  },
+  {
+    "name": "disable_notifications",
+    "type": "select",
+    "label": "Disable Notifications",
+    "required": false,
+    "advanced": true,
+    "options": [
+      {
+        "value": "",
+        "label": "Empty"
+      },
+      {
+        "value": "true",
+        "label": "Yes"
+      },
+      {
+        "value": "false",
+        "label": "No"
+      }
+    ],
+    "help": "Choose if to send the message silently. iOS users will not receive a notification, Android users will receive a notification with no sound."
+  },
+  {
+    "name": "original_message_id",
+    "type": "text",
+    "label": "Original Message ID",
+    "required": false,
+    "advanced": true,
+    "help": "Enter the ID of the original message to reply to."
+  },
+  {
+    "name": "reply_markup",
+    "type": "text",
+    "label": "Reply Markup",
+    "required": false,
+    "advanced": true,
+    "help": "Enter additional interface options that are a JSON-serialized object including an inline keyboard, a custom reply keyboard, instructions to remove the reply keyboard or instructions to force a reply from the user, e.g. {\"inline_keyboard\":[[{\"text\":\"Some button text 2\",\"url\":\"https://botpress.org\"}]]} or {\"keyboard\":[[\"Yes\",\"No\"],[\"Maybe\"]]}. Note: keyboard cannot be used with channels."
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "url": "/messages",
+  "method": "POST",
+  "headers": {
+    "Authorization": "{{connection.apikey}}",
+    "Content-Type": "application/json"
+  },
+  "qs": {
+    "chat_id": "{{parameters.chat_id}}",
+    "disable_link_preview": "{{if(parameters.disable_link_preview == 'true', true, if(parameters.disable_link_preview == 'false', false, undefined))}}"
+  },
+  "body": "{{prepareSendPhotoBody(parameters)}}",
+  "response": {
+    "output": {
+      "sender": "{{body.message.sender}}",
+      "recipient": "{{body.message.recipient}}",
+      "timestamp": "{{body.message.timestamp}}",
+      "link": "{{body.message.link}}",
+      "body": "{{body.message.body}}",
+      "stat": "{{body.message.stat}}",
+      "url": "{{body.message.url}}"
+    }
+  }
+}

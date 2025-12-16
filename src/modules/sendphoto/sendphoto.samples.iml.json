@@ -1,0 +1,33 @@
+{
+  "sender": {
+    "user_id": 123456,
+    "first_name": "Bot",
+    "username": "test_bot",
+    "is_bot": true
+  },
+  "recipient": {
+    "user_id": 15821574,
+    "chat_id": 15821574,
+    "type": "private",
+    "title": null
+  },
+  "timestamp": 1700000000000,
+  "link": null,
+  "body": {
+    "mid": "mid.test",
+    "text": "Photo caption",
+    "attachments": [
+      {
+        "type": "photo",
+        "payload": {
+          "url": "https://example.com/photo.jpg"
+        }
+      }
+    ]
+  },
+  "stat": {
+    "views": 0,
+    "reactions": 0
+  },
+  "url": "https://max.ru/messages/mid.test"
+}
