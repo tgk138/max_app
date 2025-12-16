@@ -130,3 +130,4 @@ curl -X POST "https://platform-api.max.ru/answers?callback_id=123" \
 - [KB_RULES.md](../KB_RULES.md) - Правила использования базы знаний
 
 
+

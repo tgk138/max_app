@@ -87,3 +87,4 @@ curl -X GET "https://platform-api.max.ru/me" \
 - [KB_RULES.md](../KB_RULES.md) - Правила использования базы знаний
 
 
+

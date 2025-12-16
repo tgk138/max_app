@@ -205,3 +205,4 @@ curl -X GET "https://platform-api.max.ru/updates?limit=50&timeout=30" \
 - [KB_RULES.md](../KB_RULES.md) - Правила использования базы знаний
 
 
+

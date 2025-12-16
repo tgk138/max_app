@@ -718,3 +718,4 @@ curl -X DELETE "https://platform-api.max.ru/chats/123/members/admins/456" \
 - [KB_RULES.md](../KB_RULES.md) - Правила использования базы знаний
 
 
+

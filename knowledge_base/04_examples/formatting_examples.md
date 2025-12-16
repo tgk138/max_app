@@ -235,3 +235,4 @@ curl -X PUT "https://platform-api.max.ru/messages?message_id=msg_123" \
 - [NewMessageBody](../03_data_models/NewMessageBody.md)
 
 
+

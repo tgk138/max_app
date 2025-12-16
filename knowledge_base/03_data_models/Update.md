@@ -152,3 +152,4 @@ curl -X POST "https://platform-api.max.ru/answers?callback_id=123" \
 - [Примеры клавиатур](../04_examples/keyboard_examples.md)
 
 
+

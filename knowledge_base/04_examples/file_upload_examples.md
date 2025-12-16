@@ -326,3 +326,4 @@ curl -X GET "https://platform-api.max.ru/videos/_3Rarhcf1PtlMXy8jpgie8Ai_KARnVFY
 - [01_api_overview.md](../01_api_overview.md) - Общая информация об API
 
 
+
