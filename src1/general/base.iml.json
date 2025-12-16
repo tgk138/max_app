@@ -1,0 +1,16 @@
+{
+  "baseUrl": "https://{{connection.shopDomain}}",
+  "headers": {
+    "Authorization": "Basic {{connection.authToken}}"
+  },
+  "response": {
+    "error": {
+      "message": "{{{statusCode}}} {{{body.error}}}"
+    }
+  },
+  "log": {
+    "sanitize": [
+      "request.headers.authorization"
+    ]
+  }
+}

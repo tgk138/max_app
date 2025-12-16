@@ -15,6 +15,14 @@
     "format": "{{parameters.format}}"
   },
   "response": {
-    "output": "{{body.message}}"
+    "output": {
+      "sender": "{{body.message.sender}}",
+      "recipient": "{{body.message.recipient}}",
+      "timestamp": "{{body.message.timestamp}}",
+      "link": "{{body.message.link}}",
+      "body": "{{body.message.body}}",
+      "stat": "{{body.message.stat}}",
+      "url": "{{body.message.url}}"
+    }
   }
 }

@@ -1,0 +1,54 @@
+{
+  // 📡 Адрес для публикации статьи
+  "url": "https://{{connection.shopDomain}}/admin/blogs/{{parameters.blog_id}}/articles.json",
+
+  // 📨 Метод HTTP запроса
+  "method": "POST",
+
+  // 📄 Заголовки запроса
+  "headers": {
+    "Content-Type": "application/json", // Работаем с JSON
+    "Authorization": "Basic {{connection.authToken}}" // Авторизация через токен
+  },
+
+  // 📦 Тело запроса
+  "body": {
+    "article": {
+      "title": "{{parameters.title}}", // 📝 Заголовок
+      "author": "{{parameters.author}}", // ✍️ Автор
+      "published_at": "{{parameters.published_at}}", // 📅 Дата публикации
+      "html_title": "{{parameters.html_title}}", // 🏷 SEO HTML заголовок
+      "meta_description": "{{parameters.meta_description}}", // 📄 SEO описание
+      "permalink": "{{parameters.permalink}}", // 🔗 ЧПУ-ссылка
+      "notice": "{{parameters.notice}}", // 📢 Анонс
+      "content": "{{parameters.content}}", // 📖 Основной текст
+      "image_attributes": {
+        "src": "{{parameters.image_src}}" // 🖼 Картинка статьи
+      },
+      "all_tags": "{{parameters.tags}}" // 🏷 Теги
+    }
+  },
+
+  // ✨ Обязательно указываем, что тело отправляется как JSON
+  "bodyType": "json",
+
+  // 🎯 Обработка ответа
+  "response": {
+    "success": {
+      "metadata": {
+        "type": "text", // Тип метаданных
+        "value": "✅ Статья успешно опубликована в блоге! 🎉" // Сообщение при успехе
+      }
+    },
+    "error": {
+      "message": "❌ Ошибка публикации: {{{statusCode}}} {{{body.error}}}" // Сообщение об ошибке
+    }
+  },
+
+  // 🔒 Логирование без авторизационного токена
+  "log": {
+    "sanitize": [
+      "request.headers.authorization"
+    ]
+  }
+}

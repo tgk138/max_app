@@ -1,5 +1,24 @@
 [
-  { "name": "id", "type": "uinteger", "label": "Bot ID" },
+  { "name": "user_id", "type": "number", "label": "User ID" },
+  { "name": "first_name", "type": "text", "label": "First Name" },
+  { "name": "last_name", "type": "text", "label": "Last Name" },
+  { "name": "name", "type": "text", "label": "Display Name" },
   { "name": "username", "type": "text", "label": "Username" },
-  { "name": "name", "type": "text", "label": "Display name" }
+  { "name": "is_bot", "type": "boolean", "label": "Is Bot" },
+  { "name": "last_activity_time", "type": "number", "label": "Last Activity Time" },
+  { "name": "description", "type": "text", "label": "Description" },
+  { "name": "avatar_url", "type": "text", "label": "Avatar URL" },
+  { "name": "full_avatar_url", "type": "text", "label": "Full Avatar URL" },
+  {
+    "name": "commands",
+    "type": "array",
+    "label": "Commands",
+    "spec": {
+      "type": "collection",
+      "spec": [
+        { "name": "command", "type": "text", "label": "Command" },
+        { "name": "description", "type": "text", "label": "Description" }
+      ]
+    }
+  }
 ]

@@ -1,8 +1,25 @@
 [
   {
-    "name": "message_id",
-    "type": "number",
-    "label": "Message ID"
+    "name": "sender",
+    "type": "collection",
+    "label": "Sender",
+    "spec": [
+      { "name": "user_id", "type": "number", "label": "User ID" },
+      { "name": "first_name", "type": "text", "label": "First Name" },
+      { "name": "username", "type": "text", "label": "Username" },
+      { "name": "is_bot", "type": "boolean", "label": "Is Bot" }
+    ]
+  },
+  {
+    "name": "recipient",
+    "type": "collection",
+    "label": "Recipient",
+    "spec": [
+      { "name": "user_id", "type": "number", "label": "User ID" },
+      { "name": "chat_id", "type": "number", "label": "Chat ID" },
+      { "name": "type", "type": "text", "label": "Type" },
+      { "name": "title", "type": "text", "label": "Title" }
+    ]
   },
   {
     "name": "timestamp",
@@ -10,22 +27,23 @@
     "label": "Timestamp"
   },
   {
-    "name": "recipient",
+    "name": "link",
     "type": "collection",
-    "label": "Recipient",
+    "label": "Linked Message",
     "spec": [
-      {
-        "name": "user_id",
-        "type": "number",
-        "label": "Recipient user_id"
-      }
+      { "name": "message_id", "type": "text", "label": "Message ID" }
     ]
   },
   {
     "name": "body",
     "type": "collection",
-    "label": "Message body",
+    "label": "Message Body",
     "spec": [
+      {
+        "name": "mid",
+        "type": "text",
+        "label": "Message ID"
+      },
       {
         "name": "text",
         "type": "text",
@@ -52,6 +70,11 @@
                   "name": "token",
                   "type": "text",
                   "label": "Token"
+                },
+                {
+                  "name": "url",
+                  "type": "text",
+                  "label": "URL"
                 }
               ]
             }
@@ -59,5 +82,19 @@
         }
       }
     ]
+  },
+  {
+    "name": "stat",
+    "type": "collection",
+    "label": "Message Statistics",
+    "spec": [
+      { "name": "views", "type": "number", "label": "Views" },
+      { "name": "reactions", "type": "number", "label": "Reactions" }
+    ]
+  },
+  {
+    "name": "url",
+    "type": "text",
+    "label": "Message URL"
   }
 ]

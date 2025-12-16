@@ -1,0 +1,82 @@
+{
+    "fileVersion": 1,
+    "generalCodeFiles": {
+        "base": "general/base.iml.json",
+        "common": "general/common.json",
+        "readme": "README.md",
+        "groups": "modules/groups.json"
+    },
+    "components": {
+        "connection": {
+            "connection2": {
+                "label": "voxi",
+                "connectionType": "basic",
+                "codeFiles": {
+                    "communication": "connections/connection2/connection2.communication.iml.json",
+                    "params": "connections/connection2/connection2.params.iml.json",
+                    "common": "connections/connection2/connection2.common.json"
+                }
+            },
+            "connection1": {
+                "label": "InSales Авторизация",
+                "connectionType": "basic",
+                "codeFiles": {
+                    "communication": "connections/connection1/connection1.communication.iml.json",
+                    "params": "connections/connection1/connection1.params.iml.json",
+                    "common": "connections/connection1/connection1.common.json"
+                }
+            }
+        },
+        "module": {
+            "createArticle": {
+                "label": "Публикация статей в блог",
+                "description": "Создание и публикация статьи в блоге InSales",
+                "moduleType": "action",
+                "actionCrud": null,
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/create-article/create-article.communication.iml.json",
+                    "staticParams": "modules/create-article/create-article.static-params.iml.json",
+                    "mappableParams": "modules/create-article/create-article.mappable-params.iml.json",
+                    "interface": "modules/create-article/create-article.interface.iml.json",
+                    "samples": "modules/create-article/create-article.samples.iml.json",
+                    "scope": "modules/create-article/create-article.scope.iml.json"
+                }
+            }
+        },
+        "function": {},
+        "rpc": {},
+        "webhook": {}
+    },
+    "origins": [
+        {
+            "label": "Origin",
+            "baseUrl": "https://eu2.make.com/api",
+            "appId": "insales-article-uploader-jedape",
+            "appVersion": 1,
+            "idMapping": {
+                "connection": [
+                    {
+                        "local": "connection2",
+                        "remote": "insales-article-uploader-jedape2"
+                    },
+                    {
+                        "local": "connection1",
+                        "remote": "insales-article-uploader-jedape"
+                    }
+                ],
+                "module": [
+                    {
+                        "local": "createArticle",
+                        "remote": "createArticle"
+                    }
+                ],
+                "function": [],
+                "rpc": [],
+                "webhook": []
+            },
+            "apikeyFile": "../.secrets/apikey3"
+        }
+    ]
+}
