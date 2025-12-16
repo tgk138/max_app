@@ -4,5 +4,10 @@
     "error": {
       "message": "[{{statusCode}}] {{body}}"
     }
+  },
+  "log": {
+    "sanitize": [
+      "request.headers.authorization"
+    ]
   }
 }
