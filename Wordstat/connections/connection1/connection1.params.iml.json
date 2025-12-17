@@ -1,9 +1,0 @@
-[
-  {
-    "name": "clientId",
-    "label": "Client ID (Яндекс)",
-    "help": "Client ID вашего приложения в Яндекс OAuth",
-    "type": "text",
-    "required": true
-  }
-]
