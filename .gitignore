@@ -1,1 +1,11 @@
 .secrets
+
+# PowerShell scripts for module creation
+create-module-sendphoto.ps1
+create-module-upload-image.ps1
+
+# Documentation and knowledge base
+dev.max.txt
+knowledge_base/
+Wordstat/
+MAKE_MODULE_CREATION_RULES.md
