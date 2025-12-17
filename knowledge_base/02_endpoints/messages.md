@@ -313,3 +313,4 @@ curl -X GET "https://platform-api.max.ru/messages/msg_123" \
 
 
 
+

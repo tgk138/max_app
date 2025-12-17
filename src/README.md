@@ -139,3 +139,4 @@ File Type: Image
 2. HTTP Request модуль → загрузить файл по URL
 3. Получить token из ответа
 4. Модуль "Send Photo" → использовать token в File ID
+

@@ -206,3 +206,4 @@ curl -X GET "https://platform-api.max.ru/updates?limit=50&timeout=30" \
 
 
 
+

@@ -236,3 +236,4 @@ curl -X PUT "https://platform-api.max.ru/messages?message_id=msg_123" \
 
 
 
+
