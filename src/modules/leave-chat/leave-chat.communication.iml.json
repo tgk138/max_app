@@ -1,0 +1,12 @@
+{
+  "url": "/chats/{{parameters.chat_id}}/members/me",
+  "method": "DELETE",
+  "headers": {
+    "Authorization": "{{connection.apikey}}"
+  },
+  "response": {
+    "output": {
+      "success": "{{body.success}}"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "url": "/messages",
+  "method": "PUT",
+  "headers": {
+    "Authorization": "{{connection.apikey}}",
+    "Content-Type": "application/json"
+  },
+  "qs": {
+    "message_id": "{{parameters.message_id}}"
+  },
+  "body": "{{prepareSendMessageBody(parameters)}}",
+  "response": {
+    "output": {
+      "success": "{{body.success}}",
+      "message": "{{body.message}}"
+    }
+  }
+}

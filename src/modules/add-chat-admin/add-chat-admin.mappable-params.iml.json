@@ -1,0 +1,30 @@
+[
+  {
+    "name": "chat_id",
+    "type": "number",
+    "label": "Chat ID",
+    "required": true,
+    "help": "Enter the ID of the chat."
+  },
+  {
+    "name": "user_id",
+    "type": "number",
+    "label": "User ID",
+    "required": true,
+    "help": "Enter the ID of the user to make an admin."
+  },
+  {
+    "name": "permissions",
+    "type": "text",
+    "label": "Permissions",
+    "required": true,
+    "help": "Comma-separated list of permissions: read_all_messages, add_remove_members, add_admins, change_chat_info, pin_message, write, edit_link"
+  },
+  {
+    "name": "alias",
+    "type": "text",
+    "label": "Alias",
+    "required": false,
+    "help": "Display name for the admin in the chat."
+  }
+]

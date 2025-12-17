@@ -1,0 +1,15 @@
+{
+  "url": "/chats/{{parameters.chat_id}}/members/{{parameters.user_id}}",
+  "method": "DELETE",
+  "headers": {
+    "Authorization": "{{connection.apikey}}"
+  },
+  "qs": {
+    "block": "{{if(parameters.block == 'true', true, if(parameters.block == 'false', false, undefined))}}"
+  },
+  "response": {
+    "output": {
+      "success": "{{body.success}}"
+    }
+  }
+}

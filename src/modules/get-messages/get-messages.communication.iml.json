@@ -1,0 +1,19 @@
+{
+  "url": "/messages",
+  "method": "GET",
+  "headers": {
+    "Authorization": "{{connection.apikey}}"
+  },
+  "qs": {
+    "chat_id": "{{if(parameters.chat_id && parameters.chat_id !== '', parameters.chat_id, undefined)}}",
+    "message_ids": "{{if(parameters.message_ids && parameters.message_ids !== '', parameters.message_ids, undefined)}}",
+    "from": "{{if(parameters.from, parameters.from, undefined)}}",
+    "to": "{{if(parameters.to, parameters.to, undefined)}}",
+    "count": "{{if(parameters.count, parameters.count, undefined)}}"
+  },
+  "response": {
+    "output": {
+      "messages": "{{body.messages}}"
+    }
+  }
+}

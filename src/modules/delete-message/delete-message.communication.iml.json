@@ -1,0 +1,16 @@
+{
+  "url": "/messages",
+  "method": "DELETE",
+  "headers": {
+    "Authorization": "{{connection.apikey}}"
+  },
+  "qs": {
+    "message_id": "{{parameters.message_id}}"
+  },
+  "response": {
+    "output": {
+      "success": "{{body.success}}",
+      "message": "{{body.message}}"
+    }
+  }
+}

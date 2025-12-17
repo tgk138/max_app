@@ -1,0 +1,17 @@
+{
+  "url": "/chats",
+  "method": "GET",
+  "headers": {
+    "Authorization": "{{connection.apikey}}"
+  },
+  "qs": {
+    "count": "{{if(parameters.count, parameters.count, undefined)}}",
+    "marker": "{{if(parameters.marker, parameters.marker, undefined)}}"
+  },
+  "response": {
+    "output": {
+      "chats": "{{body.chats}}",
+      "marker": "{{body.marker}}"
+    }
+  }
+}

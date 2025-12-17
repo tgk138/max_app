@@ -1,0 +1,24 @@
+[
+  {
+    "name": "chat_id",
+    "type": "number",
+    "label": "Chat ID",
+    "required": true,
+    "help": "Enter the ID of the chat."
+  },
+  {
+    "name": "action",
+    "type": "select",
+    "label": "Action",
+    "required": true,
+    "options": [
+      { "value": "typing_on", "label": "Typing On" },
+      { "value": "sending_photo", "label": "Sending Photo" },
+      { "value": "sending_video", "label": "Sending Video" },
+      { "value": "sending_audio", "label": "Sending Audio" },
+      { "value": "sending_file", "label": "Sending File" },
+      { "value": "mark_seen", "label": "Mark Seen" }
+    ],
+    "help": "Select the action to send to chat participants."
+  }
+]

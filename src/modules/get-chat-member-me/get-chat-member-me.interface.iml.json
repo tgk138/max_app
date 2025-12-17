@@ -1,0 +1,12 @@
+[
+  { "name": "user_id", "type": "number", "label": "User ID" },
+  { "name": "first_name", "type": "text", "label": "First Name" },
+  { "name": "username", "type": "text", "label": "Username" },
+  { "name": "is_bot", "type": "boolean", "label": "Is Bot" },
+  { "name": "last_access_time", "type": "number", "label": "Last Access Time" },
+  { "name": "is_owner", "type": "boolean", "label": "Is Owner" },
+  { "name": "is_admin", "type": "boolean", "label": "Is Admin" },
+  { "name": "join_time", "type": "number", "label": "Join Time" },
+  { "name": "permissions", "type": "array", "label": "Permissions" },
+  { "name": "alias", "type": "text", "label": "Alias" }
+]

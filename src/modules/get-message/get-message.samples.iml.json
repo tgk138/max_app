@@ -1,0 +1,17 @@
+{
+  "sender": {
+    "user_id": 123,
+    "first_name": "John",
+    "is_bot": false
+  },
+  "recipient": {
+    "chat_id": 456,
+    "type": "chat"
+  },
+  "timestamp": 1737500130100,
+  "body": {
+    "mid": "msg_123",
+    "text": "Hello, world!"
+  },
+  "url": "https://max.ru/messages/msg_123"
+}

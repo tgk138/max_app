@@ -1,0 +1,9 @@
+[
+  {
+    "name": "chat_id",
+    "type": "number",
+    "label": "Chat ID",
+    "required": true,
+    "help": "Enter the ID of the chat."
+  }
+]

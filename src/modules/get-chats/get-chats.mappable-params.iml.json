@@ -1,0 +1,17 @@
+[
+  {
+    "name": "count",
+    "type": "uinteger",
+    "label": "Count",
+    "required": false,
+    "default": 50,
+    "help": "Maximum number of chats in the response. Default: 50, range: 1-100."
+  },
+  {
+    "name": "marker",
+    "type": "number",
+    "label": "Marker",
+    "required": false,
+    "help": "Pointer to the next page of data. For the first page, leave empty or set to null."
+  }
+]

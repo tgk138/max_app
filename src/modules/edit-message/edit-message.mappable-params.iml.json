@@ -1,0 +1,67 @@
+[
+  {
+    "name": "message_id",
+    "type": "text",
+    "label": "Message ID",
+    "required": true,
+    "help": "Enter the ID of the message to edit."
+  },
+  {
+    "name": "text",
+    "type": "text",
+    "label": "Text",
+    "required": false,
+    "help": "Enter the new text for the message. Up to 4000 characters."
+  },
+  {
+    "name": "parse_mode",
+    "type": "select",
+    "label": "Parse Mode",
+    "required": false,
+    "options": [
+      {
+        "value": "",
+        "label": "Empty"
+      },
+      {
+        "value": "markdown",
+        "label": "Markdown"
+      },
+      {
+        "value": "html",
+        "label": "HTML"
+      }
+    ],
+    "help": "Select Markdown-style or HTML-style of the text, if you want MAX apps to show bold, italic, fixed-width text or inline URLs in your bot's message."
+  },
+  {
+    "name": "disable_notifications",
+    "type": "select",
+    "label": "Disable Notifications",
+    "required": false,
+    "advanced": true,
+    "options": [
+      {
+        "value": "",
+        "label": "Empty"
+      },
+      {
+        "value": "true",
+        "label": "Yes"
+      },
+      {
+        "value": "false",
+        "label": "No"
+      }
+    ],
+    "help": "Choose if to send the message silently. iOS users will not receive a notification, Android users will receive a notification with no sound."
+  },
+  {
+    "name": "reply_markup",
+    "type": "text",
+    "label": "Reply Markup",
+    "required": false,
+    "advanced": true,
+    "help": "Enter additional interface options that are a JSON-serialized object including an inline keyboard, a custom reply keyboard, instructions to remove the reply keyboard or instructions to force a reply from the user, e.g. {\"inline_keyboard\":[[{\"text\":\"Some button text 2\",\"url\":\"https://botpress.org\"}]]} or {\"keyboard\":[[\"Yes\",\"No\"],[\"Maybe\"]]}. Note: If empty array [], all attachments will be removed."
+  }
+]

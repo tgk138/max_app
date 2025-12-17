@@ -1,0 +1,15 @@
+[
+  {
+    "name": "type",
+    "type": "select",
+    "label": "File Type",
+    "required": true,
+    "options": [
+      { "value": "image", "label": "Image" },
+      { "value": "video", "label": "Video" },
+      { "value": "audio", "label": "Audio" },
+      { "value": "file", "label": "File" }
+    ],
+    "help": "Select the type of file to upload. For video/audio you will receive both URL and token (token is required when sending messages)."
+  }
+]

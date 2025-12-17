@@ -1,0 +1,28 @@
+[
+  {
+    "name": "chat_id",
+    "type": "number",
+    "label": "Chat ID",
+    "required": true,
+    "help": "Enter the ID of the chat."
+  },
+  {
+    "name": "user_id",
+    "type": "number",
+    "label": "User ID",
+    "required": true,
+    "help": "Enter the ID of the user to remove from the chat."
+  },
+  {
+    "name": "block",
+    "type": "select",
+    "label": "Block User",
+    "required": false,
+    "options": [
+      { "value": "true", "label": "Yes" },
+      { "value": "false", "label": "No" }
+    ],
+    "default": "false",
+    "help": "If Yes, the user will be blocked in the chat. Applies only to chats with public or private links."
+  }
+]

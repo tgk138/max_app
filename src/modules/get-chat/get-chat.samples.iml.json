@@ -1,0 +1,13 @@
+{
+  "chat_id": 123,
+  "type": "chat",
+  "status": "active",
+  "title": "Example Chat",
+  "description": "Chat description",
+  "last_event_time": 1737500130100,
+  "participants_count": 10,
+  "owner_id": 456,
+  "is_public": false,
+  "link": "mychat",
+  "chat_message_id": null
+}

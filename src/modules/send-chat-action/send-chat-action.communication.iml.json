@@ -1,0 +1,17 @@
+{
+  "url": "/chats/{{parameters.chat_id}}/actions",
+  "method": "POST",
+  "headers": {
+    "Authorization": "{{connection.apikey}}",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "action": "{{parameters.action}}"
+  },
+  "response": {
+    "output": {
+      "success": "{{body.success}}",
+      "message": "{{body.message}}"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+[
+  { "name": "chat_id", "type": "number", "label": "Chat ID" },
+  { "name": "type", "type": "text", "label": "Type" },
+  { "name": "status", "type": "text", "label": "Status" },
+  { "name": "title", "type": "text", "label": "Title" },
+  { "name": "description", "type": "text", "label": "Description" },
+  { "name": "icon", "type": "collection", "label": "Icon" },
+  { "name": "last_event_time", "type": "number", "label": "Last Event Time" },
+  { "name": "participants_count", "type": "number", "label": "Participants Count" },
+  { "name": "owner_id", "type": "number", "label": "Owner ID" },
+  { "name": "participants", "type": "collection", "label": "Participants" },
+  { "name": "is_public", "type": "boolean", "label": "Is Public" },
+  { "name": "link", "type": "text", "label": "Link" },
+  { "name": "dialog_with_user", "type": "collection", "label": "Dialog With User" },
+  { "name": "chat_message_id", "type": "text", "label": "Chat Message ID" },
+  { "name": "pinned_message", "type": "collection", "label": "Pinned Message" }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "name": "callback_id",
+    "type": "text",
+    "label": "Callback ID",
+    "required": true,
+    "help": "Enter the callback ID from the button click. You can get it from the Update object with type 'message_callback'."
+  },
+  {
+    "name": "notification",
+    "type": "text",
+    "label": "Notification",
+    "required": false,
+    "help": "Enter a one-time notification text to show to the user. Leave empty if you only want to update the message."
+  },
+  {
+    "name": "message_text",
+    "type": "text",
+    "label": "Message Text",
+    "required": false,
+    "help": "Enter the new text for the message. Leave empty if you only want to send a notification."
+  },
+  {
+    "name": "message_parse_mode",
+    "type": "select",
+    "label": "Message Parse Mode",
+    "required": false,
+    "options": [
+      {
+        "value": "",
+        "label": "Empty"
+      },
+      {
+        "value": "markdown",
+        "label": "Markdown"
+      },
+      {
+        "value": "html",
+        "label": "HTML"
+      }
+    ],
+    "help": "Select Markdown-style or HTML-style of the text for the updated message."
+  },
+  {
+    "name": "message_disable_notifications",
+    "type": "select",
+    "label": "Message Disable Notifications",
+    "required": false,
+    "advanced": true,
+    "options": [
+      {
+        "value": "",
+        "label": "Empty"
+      },
+      {
+        "value": "true",
+        "label": "Yes"
+      },
+      {
+        "value": "false",
+        "label": "No"
+      }
+    ],
+    "help": "Choose if to send the updated message silently."
+  },
+  {
+    "name": "message_reply_markup",
+    "type": "text",
+    "label": "Message Reply Markup",
+    "required": false,
+    "advanced": true,
+    "help": "Enter additional interface options that are a JSON-serialized object including an inline keyboard, e.g. {\"inline_keyboard\":[[{\"text\":\"Button\",\"url\":\"https://example.com\"}]]}."
+  }
+]

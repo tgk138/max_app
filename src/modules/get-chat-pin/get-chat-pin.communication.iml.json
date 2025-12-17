@@ -1,0 +1,12 @@
+{
+  "url": "/chats/{{parameters.chat_id}}/pin",
+  "method": "GET",
+  "headers": {
+    "Authorization": "{{connection.apikey}}"
+  },
+  "response": {
+    "output": {
+      "message": "{{body.message}}"
+    }
+  }
+}

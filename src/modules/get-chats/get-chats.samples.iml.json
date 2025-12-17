@@ -1,0 +1,14 @@
+{
+  "chats": [
+    {
+      "chat_id": 123,
+      "type": "chat",
+      "status": "active",
+      "title": "Example Chat",
+      "last_event_time": 1737500130100,
+      "participants_count": 10,
+      "is_public": false
+    }
+  ],
+  "marker": 12345
+}

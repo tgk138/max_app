@@ -1,0 +1,14 @@
+{
+  "url": "/chats/{{parameters.chat_id}}/members/admins",
+  "method": "POST",
+  "headers": {
+    "Authorization": "{{connection.apikey}}",
+    "Content-Type": "application/json"
+  },
+  "body": "{{prepareAddAdminBody(parameters)}}",
+  "response": {
+    "output": {
+      "success": "{{body.success}}"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "url": "/chats/{{parameters.chat_id}}/members",
+  "method": "GET",
+  "headers": {
+    "Authorization": "{{connection.apikey}}"
+  },
+  "qs": {
+    "user_ids": "{{if(parameters.user_ids, parameters.user_ids, undefined)}}",
+    "count": "{{if(parameters.count, parameters.count, undefined)}}",
+    "marker": "{{if(parameters.marker, parameters.marker, undefined)}}"
+  },
+  "response": {
+    "output": {
+      "members": "{{body.members}}",
+      "marker": "{{body.marker}}"
+    }
+  }
+}

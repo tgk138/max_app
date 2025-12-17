@@ -1,0 +1,26 @@
+{
+  "url": "/chats/{{parameters.chat_id}}",
+  "method": "GET",
+  "headers": {
+    "Authorization": "{{connection.apikey}}"
+  },
+  "response": {
+    "output": {
+      "chat_id": "{{body.chat_id}}",
+      "type": "{{body.type}}",
+      "status": "{{body.status}}",
+      "title": "{{body.title}}",
+      "description": "{{body.description}}",
+      "icon": "{{body.icon}}",
+      "last_event_time": "{{body.last_event_time}}",
+      "participants_count": "{{body.participants_count}}",
+      "owner_id": "{{body.owner_id}}",
+      "participants": "{{body.participants}}",
+      "is_public": "{{body.is_public}}",
+      "link": "{{body.link}}",
+      "dialog_with_user": "{{body.dialog_with_user}}",
+      "chat_message_id": "{{body.chat_message_id}}",
+      "pinned_message": "{{body.pinned_message}}"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "members": [
+    {
+      "user_id": 123,
+      "first_name": "John",
+      "is_admin": false
+    }
+  ],
+  "marker": 12345
+}

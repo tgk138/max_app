@@ -81,20 +81,363 @@
                     "scope": "modules/sendphoto/sendphoto.scope.iml.json"
                 }
             },
-            "uploadImage": {
-                "label": "Upload Image",
-                "description": "Get upload URL for image file via /uploads?type=image",
+            "editMessage": {
+                "label": "Edit Message",
+                "description": "Edit an existing message in a chat",
+                "moduleType": "action",
+                "actionCrud": "update",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/edit-message/edit-message.communication.iml.json",
+                    "staticParams": "modules/edit-message/edit-message.static-params.iml.json",
+                    "mappableParams": "modules/edit-message/edit-message.mappable-params.iml.json",
+                    "interface": "modules/edit-message/edit-message.interface.iml.json",
+                    "samples": "modules/edit-message/edit-message.samples.iml.json",
+                    "scope": "modules/edit-message/edit-message.scope.iml.json"
+                }
+            },
+            "deleteMessage": {
+                "label": "Delete Message",
+                "description": "Delete a message from a chat",
+                "moduleType": "action",
+                "actionCrud": "delete",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/delete-message/delete-message.communication.iml.json",
+                    "staticParams": "modules/delete-message/delete-message.static-params.iml.json",
+                    "mappableParams": "modules/delete-message/delete-message.mappable-params.iml.json",
+                    "interface": "modules/delete-message/delete-message.interface.iml.json",
+                    "samples": "modules/delete-message/delete-message.samples.iml.json",
+                    "scope": "modules/delete-message/delete-message.scope.iml.json"
+                }
+            },
+            "answerCallback": {
+                "label": "Answer Callback",
+                "description": "Answer a callback button click with updated message and/or notification",
                 "moduleType": "action",
                 "actionCrud": "create",
                 "connection": "connection1",
                 "altConnection": null,
                 "codeFiles": {
-                    "communication": "modules/upload-image/upload-image.communication.iml.json",
-                    "staticParams": "modules/upload-image/upload-image.static-params.iml.json",
-                    "mappableParams": "modules/upload-image/upload-image.mappable-params.iml.json",
-                    "interface": "modules/upload-image/upload-image.interface.iml.json",
-                    "samples": "modules/upload-image/upload-image.samples.iml.json",
-                    "scope": "modules/upload-image/upload-image.scope.iml.json"
+                    "communication": "modules/answer-callback/answer-callback.communication.iml.json",
+                    "staticParams": "modules/answer-callback/answer-callback.static-params.iml.json",
+                    "mappableParams": "modules/answer-callback/answer-callback.mappable-params.iml.json",
+                    "interface": "modules/answer-callback/answer-callback.interface.iml.json",
+                    "samples": "modules/answer-callback/answer-callback.samples.iml.json",
+                    "scope": "modules/answer-callback/answer-callback.scope.iml.json"
+                }
+            },
+            "getMessages": {
+                "label": "Get Messages",
+                "description": "Get messages from a chat or by message IDs",
+                "moduleType": "search",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/get-messages/get-messages.communication.iml.json",
+                    "staticParams": "modules/get-messages/get-messages.static-params.iml.json",
+                    "mappableParams": "modules/get-messages/get-messages.mappable-params.iml.json",
+                    "interface": "modules/get-messages/get-messages.interface.iml.json",
+                    "samples": "modules/get-messages/get-messages.samples.iml.json",
+                    "scope": "modules/get-messages/get-messages.scope.iml.json"
+                }
+            },
+            "getChat": {
+                "label": "Get Chat",
+                "description": "Get information about a chat by its ID",
+                "moduleType": "search",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/get-chat/get-chat.communication.iml.json",
+                    "staticParams": "modules/get-chat/get-chat.static-params.iml.json",
+                    "mappableParams": "modules/get-chat/get-chat.mappable-params.iml.json",
+                    "interface": "modules/get-chat/get-chat.interface.iml.json",
+                    "samples": "modules/get-chat/get-chat.samples.iml.json",
+                    "scope": "modules/get-chat/get-chat.scope.iml.json"
+                }
+            },
+            "getMessage": {
+                "label": "Get Message",
+                "description": "Get a message by its ID",
+                "moduleType": "search",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/get-message/get-message.communication.iml.json",
+                    "staticParams": "modules/get-message/get-message.static-params.iml.json",
+                    "mappableParams": "modules/get-message/get-message.mappable-params.iml.json",
+                    "interface": "modules/get-message/get-message.interface.iml.json",
+                    "samples": "modules/get-message/get-message.samples.iml.json",
+                    "scope": "modules/get-message/get-message.scope.iml.json"
+                }
+            },
+            "getChats": {
+                "label": "Get Chats",
+                "description": "Get list of chats where the bot participates",
+                "moduleType": "search",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/get-chats/get-chats.communication.iml.json",
+                    "staticParams": "modules/get-chats/get-chats.static-params.iml.json",
+                    "mappableParams": "modules/get-chats/get-chats.mappable-params.iml.json",
+                    "interface": "modules/get-chats/get-chats.interface.iml.json",
+                    "samples": "modules/get-chats/get-chats.samples.iml.json",
+                    "scope": "modules/get-chats/get-chats.scope.iml.json"
+                }
+            },
+            "uploadFile": {
+                "label": "Upload File",
+                "description": "Get upload URL for image, video, audio or file",
+                "moduleType": "action",
+                "actionCrud": "create",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/upload-file/upload-file.communication.iml.json",
+                    "staticParams": "modules/upload-file/upload-file.static-params.iml.json",
+                    "mappableParams": "modules/upload-file/upload-file.mappable-params.iml.json",
+                    "interface": "modules/upload-file/upload-file.interface.iml.json",
+                    "samples": "modules/upload-file/upload-file.samples.iml.json",
+                    "scope": "modules/upload-file/upload-file.scope.iml.json"
+                }
+            },
+            "getChatByLink": {
+                "label": "Get Chat By Link",
+                "description": "Get chat information by its link identifier",
+                "moduleType": "search",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/get-chat-by-link/get-chat-by-link.communication.iml.json",
+                    "staticParams": "modules/get-chat-by-link/get-chat-by-link.static-params.iml.json",
+                    "mappableParams": "modules/get-chat-by-link/get-chat-by-link.mappable-params.iml.json",
+                    "interface": "modules/get-chat-by-link/get-chat-by-link.interface.iml.json",
+                    "samples": "modules/get-chat-by-link/get-chat-by-link.samples.iml.json",
+                    "scope": "modules/get-chat-by-link/get-chat-by-link.scope.iml.json"
+                }
+            },
+            "updateChat": {
+                "label": "Update Chat",
+                "description": "Update chat information (title, icon, pinned message)",
+                "moduleType": "action",
+                "actionCrud": "update",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/update-chat/update-chat.communication.iml.json",
+                    "staticParams": "modules/update-chat/update-chat.static-params.iml.json",
+                    "mappableParams": "modules/update-chat/update-chat.mappable-params.iml.json",
+                    "interface": "modules/update-chat/update-chat.interface.iml.json",
+                    "samples": "modules/update-chat/update-chat.samples.iml.json",
+                    "scope": "modules/update-chat/update-chat.scope.iml.json"
+                }
+            },
+            "deleteChat": {
+                "label": "Delete Chat",
+                "description": "Delete a group chat",
+                "moduleType": "action",
+                "actionCrud": "delete",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/delete-chat/delete-chat.communication.iml.json",
+                    "staticParams": "modules/delete-chat/delete-chat.static-params.iml.json",
+                    "mappableParams": "modules/delete-chat/delete-chat.mappable-params.iml.json",
+                    "interface": "modules/delete-chat/delete-chat.interface.iml.json",
+                    "samples": "modules/delete-chat/delete-chat.samples.iml.json",
+                    "scope": "modules/delete-chat/delete-chat.scope.iml.json"
+                }
+            },
+            "sendChatAction": {
+                "label": "Send Chat Action",
+                "description": "Send bot action to chat (typing, sending photo, etc.)",
+                "moduleType": "action",
+                "actionCrud": "create",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/send-chat-action/send-chat-action.communication.iml.json",
+                    "staticParams": "modules/send-chat-action/send-chat-action.static-params.iml.json",
+                    "mappableParams": "modules/send-chat-action/send-chat-action.mappable-params.iml.json",
+                    "interface": "modules/send-chat-action/send-chat-action.interface.iml.json",
+                    "samples": "modules/send-chat-action/send-chat-action.samples.iml.json",
+                    "scope": "modules/send-chat-action/send-chat-action.scope.iml.json"
+                }
+            },
+            "getChatPin": {
+                "label": "Get Chat Pin",
+                "description": "Get pinned message in a chat",
+                "moduleType": "search",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/get-chat-pin/get-chat-pin.communication.iml.json",
+                    "staticParams": "modules/get-chat-pin/get-chat-pin.static-params.iml.json",
+                    "mappableParams": "modules/get-chat-pin/get-chat-pin.mappable-params.iml.json",
+                    "interface": "modules/get-chat-pin/get-chat-pin.interface.iml.json",
+                    "samples": "modules/get-chat-pin/get-chat-pin.samples.iml.json",
+                    "scope": "modules/get-chat-pin/get-chat-pin.scope.iml.json"
+                }
+            },
+            "pinChatMessage": {
+                "label": "Pin Chat Message",
+                "description": "Pin a message in a chat",
+                "moduleType": "action",
+                "actionCrud": "update",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/pin-chat-message/pin-chat-message.communication.iml.json",
+                    "staticParams": "modules/pin-chat-message/pin-chat-message.static-params.iml.json",
+                    "mappableParams": "modules/pin-chat-message/pin-chat-message.mappable-params.iml.json",
+                    "interface": "modules/pin-chat-message/pin-chat-message.interface.iml.json",
+                    "samples": "modules/pin-chat-message/pin-chat-message.samples.iml.json",
+                    "scope": "modules/pin-chat-message/pin-chat-message.scope.iml.json"
+                }
+            },
+            "unpinChatMessage": {
+                "label": "Unpin Chat Message",
+                "description": "Unpin message in a chat",
+                "moduleType": "action",
+                "actionCrud": "delete",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/unpin-chat-message/unpin-chat-message.communication.iml.json",
+                    "staticParams": "modules/unpin-chat-message/unpin-chat-message.static-params.iml.json",
+                    "mappableParams": "modules/unpin-chat-message/unpin-chat-message.mappable-params.iml.json",
+                    "interface": "modules/unpin-chat-message/unpin-chat-message.interface.iml.json",
+                    "samples": "modules/unpin-chat-message/unpin-chat-message.samples.iml.json",
+                    "scope": "modules/unpin-chat-message/unpin-chat-message.scope.iml.json"
+                }
+            },
+            "getChatMemberMe": {
+                "label": "Get Chat Member Me",
+                "description": "Get bot's membership information in a chat",
+                "moduleType": "search",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/get-chat-member-me/get-chat-member-me.communication.iml.json",
+                    "staticParams": "modules/get-chat-member-me/get-chat-member-me.static-params.iml.json",
+                    "mappableParams": "modules/get-chat-member-me/get-chat-member-me.mappable-params.iml.json",
+                    "interface": "modules/get-chat-member-me/get-chat-member-me.interface.iml.json",
+                    "samples": "modules/get-chat-member-me/get-chat-member-me.samples.iml.json",
+                    "scope": "modules/get-chat-member-me/get-chat-member-me.scope.iml.json"
+                }
+            },
+            "leaveChat": {
+                "label": "Leave Chat",
+                "description": "Remove bot from a chat",
+                "moduleType": "action",
+                "actionCrud": "delete",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/leave-chat/leave-chat.communication.iml.json",
+                    "staticParams": "modules/leave-chat/leave-chat.static-params.iml.json",
+                    "mappableParams": "modules/leave-chat/leave-chat.mappable-params.iml.json",
+                    "interface": "modules/leave-chat/leave-chat.interface.iml.json",
+                    "samples": "modules/leave-chat/leave-chat.samples.iml.json",
+                    "scope": "modules/leave-chat/leave-chat.scope.iml.json"
+                }
+            },
+            "getChatMembers": {
+                "label": "Get Chat Members",
+                "description": "Get list of chat members",
+                "moduleType": "search",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/get-chat-members/get-chat-members.communication.iml.json",
+                    "staticParams": "modules/get-chat-members/get-chat-members.static-params.iml.json",
+                    "mappableParams": "modules/get-chat-members/get-chat-members.mappable-params.iml.json",
+                    "interface": "modules/get-chat-members/get-chat-members.interface.iml.json",
+                    "samples": "modules/get-chat-members/get-chat-members.samples.iml.json",
+                    "scope": "modules/get-chat-members/get-chat-members.scope.iml.json"
+                }
+            },
+            "addChatMembers": {
+                "label": "Add Chat Members",
+                "description": "Add members to a chat",
+                "moduleType": "action",
+                "actionCrud": "create",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/add-chat-members/add-chat-members.communication.iml.json",
+                    "staticParams": "modules/add-chat-members/add-chat-members.static-params.iml.json",
+                    "mappableParams": "modules/add-chat-members/add-chat-members.mappable-params.iml.json",
+                    "interface": "modules/add-chat-members/add-chat-members.interface.iml.json",
+                    "samples": "modules/add-chat-members/add-chat-members.samples.iml.json",
+                    "scope": "modules/add-chat-members/add-chat-members.scope.iml.json"
+                }
+            },
+            "removeChatMembers": {
+                "label": "Remove Chat Members",
+                "description": "Remove a member from a chat",
+                "moduleType": "action",
+                "actionCrud": "delete",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/remove-chat-members/remove-chat-members.communication.iml.json",
+                    "staticParams": "modules/remove-chat-members/remove-chat-members.static-params.iml.json",
+                    "mappableParams": "modules/remove-chat-members/remove-chat-members.mappable-params.iml.json",
+                    "interface": "modules/remove-chat-members/remove-chat-members.interface.iml.json",
+                    "samples": "modules/remove-chat-members/remove-chat-members.samples.iml.json",
+                    "scope": "modules/remove-chat-members/remove-chat-members.scope.iml.json"
+                }
+            },
+            "getChatAdmins": {
+                "label": "Get Chat Admins",
+                "description": "Get list of chat administrators",
+                "moduleType": "search",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/get-chat-admins/get-chat-admins.communication.iml.json",
+                    "staticParams": "modules/get-chat-admins/get-chat-admins.static-params.iml.json",
+                    "mappableParams": "modules/get-chat-admins/get-chat-admins.mappable-params.iml.json",
+                    "interface": "modules/get-chat-admins/get-chat-admins.interface.iml.json",
+                    "samples": "modules/get-chat-admins/get-chat-admins.samples.iml.json",
+                    "scope": "modules/get-chat-admins/get-chat-admins.scope.iml.json"
+                }
+            },
+            "addChatAdmin": {
+                "label": "Add Chat Admin",
+                "description": "Add administrator to a chat",
+                "moduleType": "action",
+                "actionCrud": "create",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/add-chat-admin/add-chat-admin.communication.iml.json",
+                    "staticParams": "modules/add-chat-admin/add-chat-admin.static-params.iml.json",
+                    "mappableParams": "modules/add-chat-admin/add-chat-admin.mappable-params.iml.json",
+                    "interface": "modules/add-chat-admin/add-chat-admin.interface.iml.json",
+                    "samples": "modules/add-chat-admin/add-chat-admin.samples.iml.json",
+                    "scope": "modules/add-chat-admin/add-chat-admin.scope.iml.json"
+                }
+            },
+            "removeChatAdmin": {
+                "label": "Remove Chat Admin",
+                "description": "Remove administrator rights from a user",
+                "moduleType": "action",
+                "actionCrud": "delete",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/remove-chat-admin/remove-chat-admin.communication.iml.json",
+                    "staticParams": "modules/remove-chat-admin/remove-chat-admin.static-params.iml.json",
+                    "mappableParams": "modules/remove-chat-admin/remove-chat-admin.mappable-params.iml.json",
+                    "interface": "modules/remove-chat-admin/remove-chat-admin.interface.iml.json",
+                    "samples": "modules/remove-chat-admin/remove-chat-admin.samples.iml.json",
+                    "scope": "modules/remove-chat-admin/remove-chat-admin.scope.iml.json"
                 }
             }
         },
@@ -111,6 +454,27 @@
                 "description": "Prepares request body and query parameters for sending a photo via MAX Bot API",
                 "codeFiles": {
                     "code": "functions/prepare-send-photo-body/prepare-send-photo-body.code.js"
+                }
+            },
+            "prepareAnswerBody": {
+                "label": "Prepare Answer Body",
+                "description": "Prepares request body for answering a callback button click",
+                "codeFiles": {
+                    "code": "functions/prepare-answer-body/prepare-answer-body.code.js"
+                }
+            },
+            "prepareAddMembersBody": {
+                "label": "Prepare Add Members Body",
+                "description": "Prepares request body for adding members to a chat",
+                "codeFiles": {
+                    "code": "functions/prepare-add-members-body/prepare-add-members-body.code.js"
+                }
+            },
+            "prepareAddAdminBody": {
+                "label": "Prepare Add Admin Body",
+                "description": "Prepares request body for adding admin to a chat",
+                "codeFiles": {
+                    "code": "functions/prepare-add-admin-body/prepare-add-admin-body.code.js"
                 }
             }
         },
@@ -163,8 +527,96 @@
                         "remote": "sendphoto"
                     },
                     {
-                        "local": "uploadImage",
-                        "remote": "uploadImage"
+                        "local": "editMessage",
+                        "remote": "editMessage"
+                    },
+                    {
+                        "local": "deleteMessage",
+                        "remote": "deleteMessage"
+                    },
+                    {
+                        "local": "answerCallback",
+                        "remote": "answerCallback"
+                    },
+                    {
+                        "local": "getMessages",
+                        "remote": "getMessages"
+                    },
+                    {
+                        "local": "getChat",
+                        "remote": "getChat"
+                    },
+                    {
+                        "local": "getMessage",
+                        "remote": "getMessage"
+                    },
+                    {
+                        "local": "getChats",
+                        "remote": "getChats"
+                    },
+                    {
+                        "local": "uploadFile",
+                        "remote": "uploadFile"
+                    },
+                    {
+                        "local": "getChatByLink",
+                        "remote": "getChatByLink"
+                    },
+                    {
+                        "local": "updateChat",
+                        "remote": "updateChat"
+                    },
+                    {
+                        "local": "deleteChat",
+                        "remote": "deleteChat"
+                    },
+                    {
+                        "local": "sendChatAction",
+                        "remote": "sendChatAction"
+                    },
+                    {
+                        "local": "getChatPin",
+                        "remote": "getChatPin"
+                    },
+                    {
+                        "local": "pinChatMessage",
+                        "remote": "pinChatMessage"
+                    },
+                    {
+                        "local": "unpinChatMessage",
+                        "remote": "unpinChatMessage"
+                    },
+                    {
+                        "local": "getChatMemberMe",
+                        "remote": "getChatMemberMe"
+                    },
+                    {
+                        "local": "leaveChat",
+                        "remote": "leaveChat"
+                    },
+                    {
+                        "local": "getChatMembers",
+                        "remote": "getChatMembers"
+                    },
+                    {
+                        "local": "addChatMembers",
+                        "remote": "addChatMembers"
+                    },
+                    {
+                        "local": "removeChatMembers",
+                        "remote": "removeChatMembers"
+                    },
+                    {
+                        "local": "getChatAdmins",
+                        "remote": "getChatAdmins"
+                    },
+                    {
+                        "local": "addChatAdmin",
+                        "remote": "addChatAdmin"
+                    },
+                    {
+                        "local": "removeChatAdmin",
+                        "remote": "removeChatAdmin"
                     }
                 ],
                 "function": [
@@ -175,6 +627,18 @@
                     {
                         "local": "prepareSendPhotoBody",
                         "remote": "prepareSendPhotoBody"
+                    },
+                    {
+                        "local": "prepareAnswerBody",
+                        "remote": "prepareAnswerBody"
+                    },
+                    {
+                        "local": "prepareAddMembersBody",
+                        "remote": "prepareAddMembersBody"
+                    },
+                    {
+                        "local": "prepareAddAdminBody",
+                        "remote": "prepareAddAdminBody"
                     }
                 ],
                 "rpc": [],

@@ -1,0 +1,18 @@
+{
+  "url": "/answers",
+  "method": "POST",
+  "headers": {
+    "Authorization": "{{connection.apikey}}",
+    "Content-Type": "application/json"
+  },
+  "qs": {
+    "callback_id": "{{parameters.callback_id}}"
+  },
+  "body": "{{prepareAnswerBody(parameters)}}",
+  "response": {
+    "output": {
+      "success": "{{body.success}}",
+      "message": "{{body.message}}"
+    }
+  }
+}

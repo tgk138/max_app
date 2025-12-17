@@ -1,0 +1,11 @@
+{
+  "members": [
+    {
+      "user_id": 123,
+      "first_name": "Admin",
+      "is_admin": true,
+      "permissions": ["read_all_messages", "write"]
+    }
+  ],
+  "marker": 12345
+}

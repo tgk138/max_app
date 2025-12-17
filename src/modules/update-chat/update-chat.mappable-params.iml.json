@@ -1,0 +1,45 @@
+[
+  {
+    "name": "chat_id",
+    "type": "number",
+    "label": "Chat ID",
+    "required": true,
+    "help": "Enter the ID of the chat to update."
+  },
+  {
+    "name": "title",
+    "type": "text",
+    "label": "Title",
+    "required": false,
+    "help": "New chat title (1-200 characters)."
+  },
+  {
+    "name": "icon_url",
+    "type": "text",
+    "label": "Icon URL",
+    "required": false,
+    "advanced": true,
+    "help": "URL of the image to set as chat icon."
+  },
+  {
+    "name": "pin_message_id",
+    "type": "text",
+    "label": "Pin Message ID",
+    "required": false,
+    "advanced": true,
+    "help": "ID of the message to pin in the chat. To unpin, use the Unpin Chat Message module."
+  },
+  {
+    "name": "notify",
+    "type": "select",
+    "label": "Notify Participants",
+    "required": false,
+    "advanced": true,
+    "options": [
+      { "value": "true", "label": "Yes" },
+      { "value": "false", "label": "No" }
+    ],
+    "default": "true",
+    "help": "If Yes, participants will receive a system notification about the change."
+  }
+]

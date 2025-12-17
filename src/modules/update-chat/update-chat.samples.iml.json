@@ -1,0 +1,7 @@
+{
+  "chat_id": 123,
+  "type": "chat",
+  "status": "active",
+  "title": "Updated Chat Title",
+  "participants_count": 10
+}

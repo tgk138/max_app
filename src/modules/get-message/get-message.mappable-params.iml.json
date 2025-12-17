@@ -1,0 +1,9 @@
+[
+  {
+    "name": "message_id",
+    "type": "text",
+    "label": "Message ID",
+    "required": true,
+    "help": "Enter the message ID (mid) to get information about a specific message."
+  }
+]

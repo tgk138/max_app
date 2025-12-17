@@ -1,0 +1,31 @@
+[
+  {
+    "name": "chat_id",
+    "type": "number",
+    "label": "Chat ID",
+    "required": true,
+    "help": "Enter the ID of the chat."
+  },
+  {
+    "name": "user_ids",
+    "type": "text",
+    "label": "User IDs",
+    "required": false,
+    "help": "Comma-separated list of user IDs to get membership info. If provided, count and marker are ignored."
+  },
+  {
+    "name": "count",
+    "type": "uinteger",
+    "label": "Count",
+    "required": false,
+    "default": 20,
+    "help": "Maximum number of members to return. Default: 20, range: 1-100."
+  },
+  {
+    "name": "marker",
+    "type": "number",
+    "label": "Marker",
+    "required": false,
+    "help": "Pointer to the next page of data. For the first page, leave empty."
+  }
+]

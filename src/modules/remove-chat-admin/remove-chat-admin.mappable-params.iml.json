@@ -1,0 +1,16 @@
+[
+  {
+    "name": "chat_id",
+    "type": "number",
+    "label": "Chat ID",
+    "required": true,
+    "help": "Enter the ID of the chat."
+  },
+  {
+    "name": "user_id",
+    "type": "number",
+    "label": "User ID",
+    "required": true,
+    "help": "Enter the ID of the user to remove admin rights from."
+  }
+]

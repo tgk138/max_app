@@ -1,0 +1,28 @@
+[
+  {
+    "name": "chat_id",
+    "type": "number",
+    "label": "Chat ID",
+    "required": true,
+    "help": "Enter the ID of the chat."
+  },
+  {
+    "name": "message_id",
+    "type": "text",
+    "label": "Message ID",
+    "required": true,
+    "help": "Enter the ID of the message to pin (corresponds to Message.body.mid)."
+  },
+  {
+    "name": "notify",
+    "type": "select",
+    "label": "Notify Participants",
+    "required": false,
+    "options": [
+      { "value": "true", "label": "Yes" },
+      { "value": "false", "label": "No" }
+    ],
+    "default": "true",
+    "help": "If Yes, participants will receive a notification about pinning."
+  }
+]

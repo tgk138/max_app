@@ -1,12 +1,74 @@
 [
 	{
-		"label": "Other",
+		"label": "Triggers",
 		"modules": [
-			"getBotInfo",
-			"watchUpdates",
+			"watchUpdates"
+		]
+	},
+	{
+		"label": "Bot",
+		"modules": [
+			"getBotInfo"
+		]
+	},
+	{
+		"label": "Send Messages",
+		"modules": [
 			"sendmessage",
-			"sendphoto",
-			"uploadImage"
+			"sendphoto"
+		]
+	},
+	{
+		"label": "Manage Messages",
+		"modules": [
+			"getMessage",
+			"getMessages",
+			"editMessage",
+			"deleteMessage",
+			"answerCallback"
+		]
+	},
+	{
+		"label": "Chats",
+		"modules": [
+			"getChat",
+			"getChatByLink",
+			"getChats",
+			"updateChat",
+			"deleteChat",
+			"sendChatAction"
+		]
+	},
+	{
+		"label": "Pinned Messages",
+		"modules": [
+			"getChatPin",
+			"pinChatMessage",
+			"unpinChatMessage"
+		]
+	},
+	{
+		"label": "Chat Members",
+		"modules": [
+			"getChatMemberMe",
+			"getChatMembers",
+			"addChatMembers",
+			"removeChatMembers",
+			"leaveChat"
+		]
+	},
+	{
+		"label": "Chat Admins",
+		"modules": [
+			"getChatAdmins",
+			"addChatAdmin",
+			"removeChatAdmin"
+		]
+	},
+	{
+		"label": "Files",
+		"modules": [
+			"uploadFile"
 		]
 	}
 ]

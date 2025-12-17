@@ -1,0 +1,13 @@
+{
+  "url": "/chats/{{parameters.chat_id}}/members/admins",
+  "method": "GET",
+  "headers": {
+    "Authorization": "{{connection.apikey}}"
+  },
+  "response": {
+    "output": {
+      "members": "{{body.members}}",
+      "marker": "{{body.marker}}"
+    }
+  }
+}

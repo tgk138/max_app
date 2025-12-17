@@ -1,0 +1,9 @@
+[
+  {
+    "name": "chat_link",
+    "type": "text",
+    "label": "Chat Link",
+    "required": true,
+    "help": "Enter the chat link identifier (e.g., 'mychat' or '@mychat'). The @ symbol is optional."
+  }
+]

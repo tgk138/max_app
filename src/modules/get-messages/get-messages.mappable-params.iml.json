@@ -1,0 +1,38 @@
+[
+  {
+    "name": "chat_id",
+    "type": "text",
+    "label": "Chat ID",
+    "required": false,
+    "help": "Enter the chat ID to get messages from a specific chat. Required if message_ids is not specified."
+  },
+  {
+    "name": "message_ids",
+    "type": "text",
+    "label": "Message IDs",
+    "required": false,
+    "help": "Enter message IDs separated by commas (e.g., msg1,msg2,msg3). Required if chat_id is not specified."
+  },
+  {
+    "name": "from",
+    "type": "timestamp",
+    "label": "From",
+    "required": false,
+    "help": "Start time for requested messages (Unix timestamp in milliseconds)."
+  },
+  {
+    "name": "to",
+    "type": "timestamp",
+    "label": "To",
+    "required": false,
+    "help": "End time for requested messages (Unix timestamp in milliseconds)."
+  },
+  {
+    "name": "count",
+    "type": "uinteger",
+    "label": "Count",
+    "required": false,
+    "default": 50,
+    "help": "Maximum number of messages in the response. Default: 50, range: 1-100."
+  }
+]

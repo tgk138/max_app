@@ -1,0 +1,14 @@
+{
+  "url": "/chats/{{parameters.chat_id}}/members",
+  "method": "POST",
+  "headers": {
+    "Authorization": "{{connection.apikey}}",
+    "Content-Type": "application/json"
+  },
+  "body": "{{prepareAddMembersBody(parameters)}}",
+  "response": {
+    "output": {
+      "success": "{{body.success}}"
+    }
+  }
+}

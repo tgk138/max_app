@@ -1,0 +1,19 @@
+[
+  {
+    "name": "messages",
+    "type": "array",
+    "label": "Messages",
+    "spec": {
+      "type": "collection",
+      "spec": [
+        { "name": "sender", "type": "collection", "label": "Sender" },
+        { "name": "recipient", "type": "collection", "label": "Recipient" },
+        { "name": "timestamp", "type": "number", "label": "Timestamp" },
+        { "name": "link", "type": "collection", "label": "Link" },
+        { "name": "body", "type": "collection", "label": "Body" },
+        { "name": "stat", "type": "collection", "label": "Stat" },
+        { "name": "url", "type": "text", "label": "URL" }
+      ]
+    }
+  }
+]

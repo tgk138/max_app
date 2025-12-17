@@ -1,0 +1,8 @@
+{
+  "message": {
+    "body": {
+      "mid": "msg_123",
+      "text": "Pinned message text"
+    }
+  }
+}

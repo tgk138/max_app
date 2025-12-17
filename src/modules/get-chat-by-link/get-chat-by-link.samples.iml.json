@@ -1,0 +1,8 @@
+{
+  "chat_id": 123,
+  "type": "chat",
+  "status": "active",
+  "title": "Example Chat",
+  "participants_count": 10,
+  "is_public": false
+}

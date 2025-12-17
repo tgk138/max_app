@@ -1,0 +1,4 @@
+[
+  { "name": "url", "type": "text", "label": "Upload URL" },
+  { "name": "token", "type": "text", "label": "Token" }
+]

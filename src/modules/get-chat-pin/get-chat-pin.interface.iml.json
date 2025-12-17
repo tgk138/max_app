@@ -1,0 +1,13 @@
+[
+  {
+    "name": "message",
+    "type": "collection",
+    "label": "Pinned Message",
+    "spec": [
+      { "name": "sender", "type": "collection", "label": "Sender" },
+      { "name": "recipient", "type": "collection", "label": "Recipient" },
+      { "name": "timestamp", "type": "number", "label": "Timestamp" },
+      { "name": "body", "type": "collection", "label": "Body" }
+    ]
+  }
+]

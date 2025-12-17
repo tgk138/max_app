@@ -1,0 +1,17 @@
+{
+  "url": "/chats/{{parameters.chat_id}}/pin",
+  "method": "PUT",
+  "headers": {
+    "Authorization": "{{connection.apikey}}",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "message_id": "{{parameters.message_id}}",
+    "notify": "{{if(parameters.notify == 'true', true, if(parameters.notify == 'false', false, undefined))}}"
+  },
+  "response": {
+    "output": {
+      "success": "{{body.success}}"
+    }
+  }
+}

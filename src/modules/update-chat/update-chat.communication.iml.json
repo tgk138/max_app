@@ -1,0 +1,17 @@
+{
+  "url": "/chats/{{parameters.chat_id}}",
+  "method": "PATCH",
+  "headers": {
+    "Authorization": "{{connection.apikey}}",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "title": "{{if(parameters.title, parameters.title, undefined)}}",
+    "icon": "{{if(parameters.icon_url, {url: parameters.icon_url}, undefined)}}",
+    "pin": "{{if(parameters.pin_message_id, parameters.pin_message_id, undefined)}}",
+    "notify": "{{if(parameters.notify == 'true', true, if(parameters.notify == 'false', false, undefined))}}"
+  },
+  "response": {
+    "output": "{{body}}"
+  }
+}

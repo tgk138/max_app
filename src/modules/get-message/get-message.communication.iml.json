@@ -1,0 +1,18 @@
+{
+  "url": "/messages/{{parameters.message_id}}",
+  "method": "GET",
+  "headers": {
+    "Authorization": "{{connection.apikey}}"
+  },
+  "response": {
+    "output": {
+      "sender": "{{body.sender}}",
+      "recipient": "{{body.recipient}}",
+      "timestamp": "{{body.timestamp}}",
+      "link": "{{body.link}}",
+      "body": "{{body.body}}",
+      "stat": "{{body.stat}}",
+      "url": "{{body.url}}"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "url": "/chats/{{parameters.chat_link}}",
+  "method": "GET",
+  "headers": {
+    "Authorization": "{{connection.apikey}}"
+  },
+  "response": {
+    "output": "{{body}}"
+  }
+}
